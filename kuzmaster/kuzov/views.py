@@ -110,7 +110,7 @@ def add_auto_view(request):
 @login_required
 def last_operations_view(request):
     avans = Avans.objects.filter(cashier=request.user.pk).order_by('-time_create')[:12]
-    raskhod = Raskhod.objects.filter(cashier=request.user.pk).order_by('-time_create')[:12]
+    raskhod = Raskhod.objects.filter(cashier=request.user.pk).order_by('-time_create')[:24]
     oplata = Oplata.objects.filter(cashier=request.user.pk).order_by('-time_create')[:12]
 
     mixin = DataMixin()
