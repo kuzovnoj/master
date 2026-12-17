@@ -88,7 +88,7 @@
 }
 
 .alert-success {
-  border-color: rgba(24, 23, 20, 0.35);
+  border-color: var(--line);
 }
 
 .alert-error {
@@ -108,7 +108,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: 0 24px 50px -38px rgba(24, 23, 20, 0.55);
+  box-shadow: var(--shadow);
 }
 
 @media screen and (min-width: 769px) {

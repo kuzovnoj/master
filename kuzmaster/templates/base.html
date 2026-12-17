@@ -6,6 +6,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('theme');
+                var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+                var theme = (saved === 'light' || saved === 'dark') ? saved : (mq && mq.matches ? 'dark' : 'light');
+                document.documentElement.dataset.theme = theme;
+                if (mq) {
+                    var onChange = function(event) {
+                        if (!localStorage.getItem('theme')) {
+                            document.documentElement.dataset.theme = event.matches ? 'dark' : 'light';
+                            document.dispatchEvent(new CustomEvent('themechange'));
+                        }
+                    };
+                    if (mq.addEventListener) {
+                        mq.addEventListener('change', onChange);
+                    } else if (mq.addListener) {
+                        mq.addListener(onChange);
+                    }
+                }
+            } catch (e) {}
+        })();
+    </script>
     <title>{% block title %}{{ title|default:"Кузовной ремонт в Улан-Удэ" }} | Кузовной мастер{% endblock %}</title>
 {% if description %}
     <meta name="description" content="{{ description }}">
@@ -251,6 +274,10 @@
         }
         
         /* ОБЩИЕ ПРАВИЛА ДЛЯ ВСЕХ УСТРОЙСТВ */
+        .theme-item {
+            display: none;
+        }
+
         * {
             box-sizing: border-box;
         }
@@ -337,6 +364,18 @@
                                 <a href="{% url 'users:register' %}">Регистрация</a>
                             </li>
                         {% endif %}
+
+                        <li class="theme-item">
+                            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
+                                <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                                    <path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                                </svg>
+                                <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M20 14.5A8 8 0 019.5 4a8.5 8.5 0 1010.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </li>
                     </ul>
                 {% endblock mainmenu %}
             </div>
@@ -398,6 +437,30 @@
                 if (window.innerWidth > 768) {
                     toggleMenu(false);
                 }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('themeToggle');
+            if (!themeToggle) return;
+
+            function updateThemeButton() {
+                const isDark = document.documentElement.dataset.theme === 'dark';
+                const label = isDark ? 'Включить светлую тему' : 'Включить тёмную тему';
+                themeToggle.setAttribute('aria-label', label);
+                themeToggle.setAttribute('title', label);
+            }
+
+            updateThemeButton();
+            document.addEventListener('themechange', updateThemeButton);
+
+            themeToggle.addEventListener('click', function() {
+                const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                document.documentElement.dataset.theme = next;
+                try {
+                    localStorage.setItem('theme', next);
+                } catch (e) {}
+                updateThemeButton();
             });
         });
     </script>

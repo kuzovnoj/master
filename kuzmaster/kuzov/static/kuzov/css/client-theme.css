@@ -7,6 +7,16 @@
   --line: rgba(24, 23, 20, 0.14);
   --accent: #b64b2a;
   --accent-soft: rgba(182, 75, 42, 0.12);
+  --header-bg: #e9e4da;
+  --glow-1: rgba(182, 75, 42, 0.12);
+  --glow-2: rgba(255, 255, 255, 0.75);
+  --shadow: 0 24px 50px -38px rgba(24, 23, 20, 0.55);
+  --shadow-strong: 0 30px 70px -30px rgba(24, 23, 20, 0.6);
+  --on-ink: #f7f4ec;
+  --on-accent: #f7f4ec;
+  --control-bg: rgba(24, 23, 20, 0.78);
+  --control-color: #fff;
+  --overlay: rgba(24, 23, 20, 0.62);
   --content-max: 1280px;
   --gutter: clamp(16px, 4vw, 48px);
   --radius: clamp(16px, 1.7vw, 24px);
@@ -18,22 +28,188 @@ body.client-page {
   min-height: 100vh;
   margin: 0;
   overflow-x: hidden;
+  color-scheme: light;
   background:
-    radial-gradient(
-      900px 520px at 88% -8%,
-      rgba(182, 75, 42, 0.12),
-      transparent 65%
-    ),
-    radial-gradient(
-      800px 500px at 4% 8%,
-      rgba(255, 255, 255, 0.75),
-      transparent 65%
-    ),
+    radial-gradient(900px 520px at 88% -8%, var(--glow-1), transparent 65%),
+    radial-gradient(800px 500px at 4% 8%, var(--glow-2), transparent 65%),
     var(--bg);
   color: var(--ink);
   font-family:
     "Helvetica Neue", "Segoe UI", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme="dark"] body.client-page {
+  color-scheme: dark;
+  --bg: #121211;
+  --bg-deep: #1c1b18;
+  --surface: #22211e;
+  --ink: #f2ede3;
+  --muted: #aba498;
+  --line: rgba(242, 237, 227, 0.14);
+  --accent: #e07a52;
+  --accent-soft: rgba(224, 122, 82, 0.16);
+  --header-bg: #1c1b18;
+  --glow-1: rgba(224, 122, 82, 0.16);
+  --glow-2: rgba(255, 255, 255, 0.04);
+  --shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.75);
+  --shadow-strong: 0 30px 70px -30px rgba(0, 0, 0, 0.8);
+  --on-ink: #181714;
+  --on-accent: #181714;
+  --control-bg: rgba(0, 0, 0, 0.68);
+  --control-color: #fff;
+  --overlay: rgba(0, 0, 0, 0.72);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.client-page {
+    color-scheme: dark;
+    --bg: #121211;
+    --bg-deep: #1c1b18;
+    --surface: #22211e;
+    --ink: #f2ede3;
+    --muted: #aba498;
+    --line: rgba(242, 237, 227, 0.14);
+    --accent: #e07a52;
+    --accent-soft: rgba(224, 122, 82, 0.16);
+    --header-bg: #1c1b18;
+    --glow-1: rgba(224, 122, 82, 0.16);
+    --glow-2: rgba(255, 255, 255, 0.04);
+    --shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.75);
+    --shadow-strong: 0 30px 70px -30px rgba(0, 0, 0, 0.8);
+    --on-ink: #181714;
+    --on-accent: #181714;
+    --control-bg: rgba(0, 0, 0, 0.68);
+    --control-color: #fff;
+    --overlay: rgba(0, 0, 0, 0.72);
+  }
+}
+
+/* ===== Header / menu / theme toggle ===== */
+
+body.client-page .header {
+  background: var(--header-bg);
+  border-bottom-color: var(--line);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+body.client-page ul.mainmenu {
+  color: var(--ink);
+}
+
+body.client-page ul.mainmenu li a {
+  color: var(--ink);
+}
+
+body.client-page ul.mainmenu li a:hover {
+  color: var(--accent);
+}
+
+body.client-page .menu-toggle span {
+  background-color: var(--ink);
+}
+
+body.client-page .theme-item {
+  display: block;
+}
+
+body.client-page ul.mainmenu li.theme-item {
+  float: right;
+  margin: 13px 20px 0 0;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.theme-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.theme-icon--sun {
+  display: none;
+}
+
+:root[data-theme="dark"] body.client-page .theme-icon--sun {
+  display: block;
+}
+
+:root[data-theme="dark"] body.client-page .theme-icon--moon {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.client-page .theme-icon--sun {
+    display: block;
+  }
+
+  :root:not([data-theme="light"]) body.client-page .theme-icon--moon {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  body.client-page .header {
+    background: var(--header-bg) !important;
+    border-bottom-color: var(--line) !important;
+  }
+
+  body.client-page ul.mainmenu {
+    background: var(--header-bg) !important;
+  }
+
+  body.client-page ul.mainmenu li {
+    border-bottom-color: var(--line) !important;
+  }
+
+  body.client-page ul.mainmenu li a,
+  body.client-page ul.mainmenu li.last form button {
+    color: var(--ink) !important;
+  }
+
+  body.client-page ul.mainmenu li.theme-item {
+    float: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  body.client-page .theme-toggle {
+    width: 100%;
+    height: auto;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding: 15px 20px;
+    border: 0;
+    border-radius: 0;
+    color: var(--ink);
+    font-size: 18px;
+  }
+
+  body.client-page .theme-toggle::after {
+    content: "Сменить тему";
+  }
 }
 
 body.client-page a {
@@ -180,7 +356,7 @@ body.client-page .cx-page {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: 0 24px 50px -38px rgba(24, 23, 20, 0.55);
+  box-shadow: var(--shadow);
 }
 
 /* ===== Buttons & fields ===== */
@@ -216,7 +392,7 @@ body.client-page .btn svg {
 .cx-btn--primary,
 body.client-page .btn-primary {
   background: var(--ink);
-  color: #f7f4ec;
+  color: var(--on-ink);
 }
 
 .cx-btn--primary:hover,
@@ -285,7 +461,7 @@ body.client-page .modal {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(24, 23, 20, 0.62);
+  background: var(--overlay);
   backdrop-filter: blur(4px);
 }
 
@@ -299,7 +475,7 @@ body.client-page .modal-content {
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 30px 70px -30px rgba(24, 23, 20, 0.6);
+  box-shadow: var(--shadow-strong);
 }
 
 body.client-page .modal-content h3 {
@@ -417,9 +593,9 @@ body.client-page .service-price {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(24, 23, 20, 0.78);
+  background: var(--control-bg);
   box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.45);
-  color: #fff;
+  color: var(--control-color);
   cursor: pointer;
   transform: translateY(-50%);
   transition:
@@ -444,6 +620,7 @@ body.client-page .service-price {
 
 .cx-rail-button:hover:not(:disabled) {
   background: var(--ink);
+  color: var(--on-ink);
   transform: translateY(-50%) scale(1.05);
 }
 

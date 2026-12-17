@@ -151,8 +151,8 @@
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--bg-deep);
-  box-shadow: 0 24px 50px -34px rgba(24, 23, 20, 0.55);
-  outline: 1px solid rgba(24, 23, 20, 0.08);
+  box-shadow: var(--shadow);
+  outline: 1px solid var(--line);
   outline-offset: -1px;
 }
 
@@ -196,14 +196,14 @@
 
 .pair__label--before {
   left: 12px;
-  background: rgba(24, 23, 20, 0.78);
-  color: #f7f4ec;
+  background: var(--control-bg);
+  color: var(--control-color);
 }
 
 .pair__label--after {
   right: 12px;
   background: var(--accent);
-  color: #f7f4ec;
+  color: var(--on-accent);
 }
 
 .slide__caption {
@@ -230,9 +230,9 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(24, 23, 20, 0.78);
+  background: var(--control-bg);
   box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.45);
-  color: #fff;
+  color: var(--control-color);
   cursor: pointer;
   transform: translateY(-50%);
   transition:
@@ -257,6 +257,7 @@
 
 .rail-button:hover:not(:disabled) {
   background: var(--ink);
+  color: var(--on-ink);
   transform: translateY(-50%) scale(1.05);
 }
 
