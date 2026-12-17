@@ -4,6 +4,7 @@ from django.urls import reverse
 
 class StaticViewSitemap(Sitemap):
     protocol = 'https'
+    limit = 500
 
     def items(self):
         return ['home', 'gallery:gallery', 'works:price_list']

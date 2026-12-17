@@ -2,7 +2,8 @@
 {% load static %}
 {% load calculator_extras %}
 
-{% block title %}Калькулятор кузовного ремонта - Кузовной мастер{% endblock %}
+{% block title %}Кузовной ремонт в Улан-Удэ — калькулятор стоимости | Кузовной мастер{% endblock %}
+{% block og_title %}Кузовной ремонт в Улан-Удэ — калькулятор стоимости | Кузовной мастер{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'calculator/css/style.css' %}">
@@ -232,7 +233,7 @@
         border: 1px solid #404040;
     }
     
-    .calculator-container h1 {
+    .calculator-container h2.calculator-heading {
         font-family: 'Montserrat', sans-serif;
         font-size: 36px;
         font-weight: 600;
@@ -242,7 +243,7 @@
         position: relative;
     }
     
-    .calculator-container h1::after {
+    .calculator-container h2.calculator-heading::after {
         content: '';
         position: absolute;
         bottom: -10px;
@@ -407,7 +408,7 @@
             padding: 20px;
         }
         
-        .calculator-container h1 {
+        .calculator-container h2.calculator-heading {
             font-size: 28px;
         }
     }
@@ -444,7 +445,7 @@
             border-radius: 15px !important;
         }
         
-        .calculator-container h1 {
+        .calculator-container h2.calculator-heading {
             font-size: 24px !important;
             margin-bottom: 20px !important;
         }
@@ -518,7 +519,10 @@
 <div class="calculator-wrapper">
     <!-- Шапка с контактами -->
     <div class="company-header">
-        <h1 class="company-name">Кузовной мастер</h1>
+        <h1 class="company-name">Кузовной ремонт в Улан-Удэ</h1>
+        <p style="margin: 0 0 10px; color: #b0b0b0; font-size: 18px;">
+            Кузовной мастер — покраска, рихтовка и ремонт автомобилей после ДТП. Онлайн-расчёт стоимости.
+        </p>
         <div class="company-contacts">
             <div class="contact-item" onclick="toggleMap()" style="cursor: pointer;">
                 <i class="fas fa-map-marker-alt"></i>
@@ -621,7 +625,7 @@
 
     <!-- Калькулятор -->
     <div class="calculator-container">
-        <h1>Выберите деталь кузова</h1>
+        <h2 class="calculator-heading">Калькулятор кузовного ремонта: выберите деталь кузова</h2>
         
         <!-- Блок с сообщениями -->
         {% if messages %}
@@ -639,7 +643,7 @@
         <!--        <h3>{{ projection.name }}</h3>       -->
                 <div class="image-container">
                     <img src="{{ projection.image.url }}" 
-                         alt="{{ projection.name }}" 
+                         alt="Схема кузова {{ car_model.name }} — {{ projection.name }}: выберите деталь для расчёта кузовного ремонта в Улан-Удэ" 
                          class="car-image"
                          id="projection-{{ projection.id }}-image">
                     <canvas class="overlay-canvas" 
@@ -774,6 +778,38 @@
         </div>
     </div>
     
+    <!-- Текст для поисковых систем -->
+    <div class="benefits-section">
+        <h2 class="benefits-title">Кузовной ремонт автомобилей в Улан-Удэ</h2>
+        <div style="max-width: 900px; margin: 0 auto; color: #b0b0b0; line-height: 1.7; font-size: 16px;">
+            <p>
+                «Кузовной мастер» — автосервис в Улан-Удэ, специализирующийся на кузовном ремонте
+                автомобилей любых марок. Мы выполняем покраску, рихтовку, сварочные работы и
+                восстановление кузова после ДТП. Мастерская находится по адресу: Улан-Удэ,
+                ул. Жердева, 10в, к1, и работает ежедневно с 9:00 до 20:00.
+            </p>
+            <p>
+                Рассчитать предварительную стоимость кузовного ремонта можно прямо на сайте:
+                выберите деталь на схеме автомобиля и вид работы — калькулятор покажет цену.
+                Точная стоимость определяется мастером после бесплатного визуального осмотра.
+            </p>
+            <h3 style="color: #e0e0e0; margin-top: 25px;">Какие работы мы выполняем</h3>
+            <ul style="padding-left: 20px;">
+                <li>Покраска деталей кузова и локальный ремонт ЛКП;</li>
+                <li>рихтовка вмятин и ремонт геометрии кузова;</li>
+                <li>кузовной ремонт после ДТП и восстановление аварийных автомобилей;</li>
+                <li>сварочные работы, замена и ремонт порогов, арок, крыльев и дверей;</li>
+                <li>ремонт бамперов, замена стекол и полировка кузова.</li>
+            </ul>
+            <p>
+                Работаем с отечественными и иностранными автомобилями. На все виды работ
+                предоставляем гарантию, используем профессиональные материалы и современное
+                оборудование. Записаться на осмотр или задать вопрос можно по телефону
+                8 (993) 737-15-95.
+            </p>
+        </div>
+    </div>
+
     <!-- Дополнительная информация -->
     <div class="footer-text">
         <p>© 2026 Кузовной мастер. Все права защищены.</p>

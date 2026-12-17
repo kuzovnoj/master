@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}{{ title }} - Кузовной мастер{% endblock %}
+{% block title %}Примеры кузовного ремонта в Улан-Удэ — фото до и после | Кузовной мастер{% endblock %}
+{% block og_title %}Примеры кузовного ремонта в Улан-Удэ — фото до и после | Кузовной мастер{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -228,6 +229,10 @@
 <div class="gallery-container">
     <!-- Фильтры -->
     <div class="filter-section">
+        <h1 class="filter-title">Примеры кузовного ремонта в Улан-Удэ</h1>
+        <p style="text-align: center; color: #b0b0b0; margin: 0 0 25px;">
+            Фотографии выполненных работ по покраске, рихтовке и ремонту автомобилей после ДТП — до и после.
+        </p>
         <h2 class="filter-title">Выберите автомобиль</h2>
         
         <form method="get" class="filter-form">
@@ -269,11 +274,11 @@
         <div class="gallery-item">
             <div class="image-pair">
                 <div class="before-image">
-                    <img src="{{ image.before_image.url }}" alt="До ремонта">
+                    <img src="{{ image.before_image.url }}" loading="lazy" alt="Кузовной ремонт {{ image.car_model.brand.name }} {{ image.car_model.name }} в Улан-Удэ — фото до ремонта">
                     <span class="image-label before-label">ДО</span>
                 </div>
                 <div class="after-image">
-                    <img src="{{ image.after_image.url }}" alt="После ремонта">
+                    <img src="{{ image.after_image.url }}" loading="lazy" alt="Кузовной ремонт {{ image.car_model.brand.name }} {{ image.car_model.name }} в Улан-Удэ — фото после ремонта">
                     <span class="image-label after-label">ПОСЛЕ</span>
                 </div>
             </div>

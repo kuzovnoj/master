@@ -70,7 +70,10 @@ def calculator_view(request, car_model_slug):
             })
     
     mixin = DataMixin()
-    mixin.extra_context['description'] = 'Калькулятор кузовного ремонта. Онлайн-расчёт стоимости покраски и ремонта автомобиля. Запись на осмотр.'
+    mixin.extra_context['description'] = (
+        'Кузовной ремонт в Улан-Удэ: онлайн-калькулятор стоимости покраски, рихтовки '
+        'и ремонта автомобиля. Кузовной мастер на Жердева, 10в, к1 — запись на осмотр.'
+    )
     base_context = mixin.extra_context
     
     context = {
@@ -85,7 +88,7 @@ def calculator_view(request, car_model_slug):
         'calculation_session': calculation_session,
     }
 
-    union_context = {**context, **base_context}
+    union_context = {**base_context, **context}
 
     return render(request, 'calculator/calculator.html', union_context)
 

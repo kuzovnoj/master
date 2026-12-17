@@ -122,7 +122,7 @@ def last_operations_view(request):
         'oplata': oplata,
     }
 
-    union_data = {**data, **base_context}
+    union_data = {**base_context, **data}
 
     return render(request, 'kuzov/last_operations.html', context=union_data)
 

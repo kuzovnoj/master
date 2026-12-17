@@ -81,7 +81,10 @@ class DataMixin:
     cat_selected = None
     extra_context = {}
 
-    def __init__(self):
+    def __init__(self, *args, **kwargs):
+        # Копируем словарь, чтобы не мутировать общий атрибут класса между запросами
+        self.extra_context = dict(self.extra_context or {})
+
         if self.title_page:
             self.extra_context['title'] = self.title_page
 
@@ -90,10 +93,12 @@ class DataMixin:
 
         if 'mainmenu' not in self.extra_context:
             self.extra_context['mainmenu'] = menu
-        
+
         if 'menu_staff' not in self.extra_context:
             self.extra_context['menu_staff'] = menuStaff
 
         if 'menu_superuser' not in self.extra_context:
             self.extra_context['menu_superuser'] = menuSuperUser
+
+        super().__init__(*args, **kwargs)
 

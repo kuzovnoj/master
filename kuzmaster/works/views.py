@@ -14,7 +14,10 @@ def price_list_view(request):
     ).order_by('order')
 
     mixin = DataMixin()
-    mixin.extra_context['description'] = 'Услуги и цены на кузовной ремонт. Стоимость покраски деталей, рихтовки, сварочных работ.'
+    mixin.extra_context['description'] = (
+        'Цены на кузовной ремонт в Улан-Удэ: стоимость покраски деталей, рихтовки, '
+        'сварочных работ и ремонта после ДТП. Прайс-лист Кузовного мастера.'
+    )
     base_context = mixin.extra_context
 
     context = {
@@ -22,6 +25,6 @@ def price_list_view(request):
         'categories': categories,
     }
 
-    union_context = {**context, **base_context}
+    union_context = {**base_context, **context}
 
     return render(request, 'works/price_list.html', union_context)

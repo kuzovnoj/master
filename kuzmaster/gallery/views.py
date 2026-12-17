@@ -28,7 +28,10 @@ def gallery_view(request):
     form = FilterForm(request.GET or None)
     
     mixin = DataMixin()
-    mixin.extra_context['description'] = 'Фотографии работ по кузовному ремонту автомобилей. Примеры до и после покраски, рихтовки.'
+    mixin.extra_context['description'] = (
+        'Фотографии работ по кузовному ремонту автомобилей в Улан-Удэ: примеры до и после '
+        'покраски, рихтовки и ремонта после ДТП. Галерея Кузовного мастера.'
+    )
     base_context = mixin.extra_context
 
     context = {
@@ -39,7 +42,7 @@ def gallery_view(request):
         'selected_model': model_id,
     }
 
-    union_context = {**context, **base_context}
+    union_context = {**base_context, **context}
 
     return render(request, 'gallery/gallery.html', union_context)
 
