@@ -55,7 +55,7 @@ def send_telegram_message(message, master_id: int = 1):
 
 # коллекция меню для всех
 menu = [
-    {'title': "Калькулятор", 'url_name': 'home'},
+    {'title': "Главная", 'url_name': 'home'},
     {'title': "Галлерея работ", 'url_name': 'gallery:gallery'}, 
     {'title': "Услуги и цены", 'url_name': 'works:price_list'},
 ]
