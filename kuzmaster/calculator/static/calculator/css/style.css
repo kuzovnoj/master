@@ -380,6 +380,19 @@
 @media screen and (max-width: 768px) {
   .projections-grid {
     grid-template-columns: 1fr;
+    gap: 8px;
+    margin-inline: calc(var(--gutter) * -1);
+  }
+
+  .projection-card {
+    padding: 4px;
+    border-radius: 12px;
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  .car-image {
+    border-radius: 8px;
   }
 
   .action-buttons {
