@@ -352,7 +352,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const serviceOptionsHtml = servicesToShow.map(service => `
             <label class="service-option">
                 <input type="radio" name="service_id" value="${service.id}" required>
-                <span class="service-color-preview" style="background-color: ${service.color}; width: 30px; height: 20px; display: inline-block; border-radius: 4px; margin-right: 10px;"></span>
+                <span class="service-color-preview" style="background-color: ${service.color};"></span>
                 <span class="service-name">${service.name}</span>
                 <span class="service-price">${service.price} ₽</span>
             </label>
@@ -361,6 +361,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Создаем модальное окно
         const modal = document.createElement('div');
         modal.className = 'modal';
+        modal.style.display = 'flex';
         modal.innerHTML = `
             <div class="modal-content">
                 <h3>Выберите услугу для детали "${part.name}"</h3>
@@ -371,8 +372,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         ${serviceOptionsHtml}
                     </div>
                     <div class="modal-actions">
-                        <button type="submit" class="btn-primary">Добавить</button>
-                        <button type="button" class="btn-secondary" onclick="this.closest('.modal').remove()">Отмена</button>
+                        <button type="submit" class="btn btn-primary">Добавить</button>
+                        <button type="button" class="btn btn-secondary" onclick="this.closest('.modal').remove()">Отмена</button>
                     </div>
                 </form>
             </div>
@@ -554,38 +555,37 @@ window.showServiceModal = function(part) {
     document.querySelectorAll('.modal').forEach(m => m.remove());
     
     // Создаем HTML для услуг
-    const serviceOptionsHtml = servicesToShow.map(service => `
-        <label class="service-option" style="display: flex; justify-content: space-between; align-items: center; margin: 10px 0; padding: 10px; background: #363636; border: 1px solid #4a4a4a; border-radius: 5px; cursor: pointer;">
-            <span style="display: flex; align-items: center;">
-                <input type="radio" name="service_id" value="${service.id}" required style="margin-right: 10px;">
-                <span style="color: #e0e0e0;">${service.name}</span>
-            </span>
-            <span style="color: #67b26f; font-weight: bold;">${service.price} ₽</span>
-        </label>
-    `).join('');
-    
-    // Создаем модальное окно
-    const modal = document.createElement('div');
-    modal.className = 'modal';
-    modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); display: flex; justify-content: center; align-items: center; z-index: 10000;';
-    
-    const modalContent = document.createElement('div');
-    modalContent.style.cssText = 'background: #2d2d2d; padding: 30px; border-radius: 15px; max-width: 500px; width: 90%; border: 1px solid #4a4a4a;';
-    
-    modalContent.innerHTML = `
-        <h3 style="color: #e0e0e0; margin-bottom: 20px; font-family: Montserrat, sans-serif;">Выберите услугу для детали "${part.name}"</h3>
-        <form id="service-form-${part.id}" method="post" action="/calculator/part/add/">
-            <input type="hidden" name="csrfmiddlewaretoken" value="${csrftoken}">
-            <input type="hidden" name="part_id" value="${part.id}">
-            <div style="margin-bottom: 20px; max-height: 400px; overflow-y: auto;">
-                ${serviceOptionsHtml}
-            </div>
-            <div style="display: flex; gap: 10px; justify-content: flex-end;">
-                <button type="button" onclick="this.closest('.modal').remove()" style="background: #404040; color: white; border: 1px solid #4a4a4a; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px;">Отмена</button>
-                <button type="submit" style="background: linear-gradient(135deg, #4a90e2, #67b26f); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px;">Добавить</button>
-            </div>
-        </form>
-    `;
+        const serviceOptionsHtml = servicesToShow.map(service => `
+            <label class="service-option">
+                <input type="radio" name="service_id" value="${service.id}" required>
+                <span class="service-color-preview" style="background-color: ${service.color};"></span>
+                <span class="service-name">${service.name}</span>
+                <span class="service-price">${service.price} ₽</span>
+            </label>
+        `).join('');
+        
+        // Создаем модальное окно
+        const modal = document.createElement('div');
+        modal.className = 'modal';
+        modal.style.display = 'flex';
+        
+        const modalContent = document.createElement('div');
+        modalContent.className = 'modal-content';
+        
+        modalContent.innerHTML = `
+            <h3>Выберите услугу для детали "${part.name}"</h3>
+            <form id="service-form-${part.id}" method="post" action="/calculator/part/add/">
+                <input type="hidden" name="csrfmiddlewaretoken" value="${csrftoken}">
+                <input type="hidden" name="part_id" value="${part.id}">
+                <div class="service-options">
+                    ${serviceOptionsHtml}
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="this.closest('.modal').remove()">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Добавить</button>
+                </div>
+            </form>
+        `;
     
     modal.appendChild(modalContent);
     document.body.appendChild(modal);

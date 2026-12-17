@@ -4,630 +4,136 @@
 
 {% block title %}Кузовной ремонт в Улан-Удэ — калькулятор стоимости | Кузовной мастер{% endblock %}
 {% block og_title %}Кузовной ремонт в Улан-Удэ — калькулятор стоимости | Кузовной мастер{% endblock %}
+{% block body_class %}client-page{% endblock %}
 
 {% block extra_css %}
+<link rel="stylesheet" href="{% static 'kuzov/css/client-theme.css' %}">
 <link rel="stylesheet" href="{% static 'calculator/css/style.css' %}">
-<!-- Подключаем шрифты для красивого оформления -->
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
-<!-- Font Awesome для иконок -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
-<style>
-    /* Общие стили для страницы - темная тема */
-    body {
-        font-family: 'Roboto', sans-serif;
-        background: #1a1a1a;
-        min-height: 100vh;
-        color: #e0e0e0;
-    }
-    
-    .calculator-wrapper {
-        max-width: 1400px;
-        margin: 0 auto;
-        padding: 20px;
-    }
-    
-    /* Шапка с контактами - темная */
-    .company-header {
-        background: #2d2d2d;
-        border-radius: 20px;
-        padding: 30px;
-        margin-bottom: 30px;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        text-align: center;
-        position: relative;
-        overflow: hidden;
-        border: 1px solid #404040;
-    }
-    
-    .company-header::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 5px;
-        background: linear-gradient(90deg, #4a90e2, #67b26f, #4a90e2);
-        animation: gradient 3s ease infinite;
-        background-size: 300% 300%;
-    }
-    
-    @keyframes gradient {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-    }
-    
-    .company-name {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 48px;
-        font-weight: 700;
-        margin: 0 0 10px 0;
-        background: linear-gradient(135deg, #4a90e2, #67b26f);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-    }
-    
-    .company-contacts {
-        display: flex;
-        justify-content: center;
-        gap: 40px;
-        flex-wrap: wrap;
-        margin-top: 20px;
-    }
-    
-    .contact-item {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 20px;
-        background: #363636;
-        border-radius: 50px;
-        transition: transform 0.3s, box-shadow 0.3s;
-        border: 1px solid #4a4a4a;
-    }
-    
-    .contact-item:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-        background: #404040;
-    }
-    
-    .contact-item i {
-        font-size: 20px;
-        color: #4a90e2;
-    }
-    
-    .contact-item span {
-        font-size: 18px;
-        font-weight: 500;
-        color: #e0e0e0;
-    }
-    
-    .contact-item a {
-        text-decoration: none;
-        color: #e0e0e0;
-    }
-    
-    .contact-item a:hover {
-        color: #4a90e2;
-    }
-    
-    /* Преимущества - темные */
-    .benefits-section {
-        background: #2d2d2d;
-        border-radius: 20px;
-        padding: 40px 30px;
-        margin: 30px 0;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        border: 1px solid #404040;
-    }
-    
-    .benefits-title {
-        text-align: center;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 32px;
-        font-weight: 600;
-        margin-bottom: 40px;
-        color: #e0e0e0;
-        position: relative;
-    }
-    
-    .benefits-title::after {
-        content: '';
-        position: absolute;
-        bottom: -10px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 100px;
-        height: 3px;
-        background: linear-gradient(90deg, #4a90e2, #67b26f);
-        border-radius: 3px;
-    }
-    
-    .benefits-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 30px;
-        margin-top: 30px;
-    }
-    
-    .benefit-card {
-        text-align: center;
-        padding: 30px 20px;
-        background: #363636;
-        border-radius: 15px;
-        transition: all 0.3s;
-        position: relative;
-        overflow: hidden;
-        border: 1px solid #4a4a4a;
-    }
-    
-    .benefit-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 3px;
-        background: linear-gradient(90deg, #4a90e2, #67b26f);
-        transform: scaleX(0);
-        transition: transform 0.3s;
-    }
-    
-    .benefit-card:hover::before {
-        transform: scaleX(1);
-    }
-    
-    .benefit-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        background: #3a3a3a;
-    }
-    
-    .benefit-icon {
-        width: 80px;
-        height: 80px;
-        margin: 0 auto 20px;
-        background: #2d2d2d;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 40px;
-        color: #4a90e2;
-        box-shadow: 0 5px 15px rgba(74,144,226,0.2);
-        transition: all 0.3s;
-        border: 2px solid #4a4a4a;
-    }
-    
-    .benefit-card:hover .benefit-icon {
-        transform: rotateY(180deg);
-        color: #67b26f;
-        border-color: #67b26f;
-    }
-    
-    .benefit-card h3 {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 20px;
-        font-weight: 600;
-        margin: 15px 0 10px;
-        color: #e0e0e0;
-    }
-    
-    .benefit-card p {
-        font-size: 14px;
-        color: #b0b0b0;
-        line-height: 1.6;
-        margin: 0;
-    }
-    
-    /* Калькулятор - темный */
-    .calculator-container {
-        background: #2d2d2d;
-        border-radius: 20px;
-        padding: 30px;
-        margin: 30px 0;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        border: 1px solid #404040;
-    }
-    
-    .calculator-container h2.calculator-heading {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 36px;
-        font-weight: 600;
-        color: #e0e0e0;
-        text-align: center;
-        margin-bottom: 30px;
-        position: relative;
-    }
-    
-    .calculator-container h2.calculator-heading::after {
-        content: '';
-        position: absolute;
-        bottom: -10px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 150px;
-        height: 3px;
-        background: linear-gradient(90deg, #4a90e2, #67b26f);
-        border-radius: 3px;
-    }
-    
-    /* Адаптация существующих элементов под темную тему */
-    .projection-card {
-        background: #363636 !important;
-        border: 1px solid #4a4a4a !important;
-    }
-    
-    .projection-card h3 {
-        color: #e0e0e0 !important;
-    }
-    
-    .selected-parts-section {
-        background: #363636 !important;
-        border: 1px solid #4a4a4a !important;
-    }
-    
-    .selected-parts-section h2 {
-        color: #e0e0e0 !important;
-    }
-    
-    .selected-parts-table th {
-        background-color: #404040 !important;
-        color: #e0e0e0 !important;
-        border-bottom: 2px solid #4a90e2 !important;
-    }
-    
-    .selected-parts-table td {
-        color: #b0b0b0 !important;
-        border-bottom: 1px solid #4a4a4a !important;
-    }
-    
-    .selected-parts-table tbody tr:hover {
-        background-color: #3a3a3a !important;
-    }
-    
-    .selected-parts-table tfoot {
-        background-color: #404040 !important;
-    }
-    
-    .price, .total-price {
-        color: #67b26f !important;
-    }
-    
-    .service-select {
-        background: #2d2d2d !important;
-        color: #e0e0e0 !important;
-        border: 1px solid #4a4a4a !important;
-    }
-    
-    .service-select option {
-        background: #2d2d2d !important;
-        color: #e0e0e0 !important;
-    }
-    
-    .remove-btn {
-        color: #ff6b6b !important;
-    }
-    
-    .no-parts {
-        color: #b0b0b0 !important;
-    }
-    
-    .btn-primary {
-        background: linear-gradient(135deg, #4a90e2, #67b26f) !important;
-        color: white !important;
-        border: none !important;
-    }
-    
-    .btn-primary:hover {
-        background: linear-gradient(135deg, #3a80d2, #57a25f) !important;
-    }
-    
-    .btn-secondary {
-        background: #404040 !important;
-        color: #e0e0e0 !important;
-        border: 1px solid #4a4a4a !important;
-    }
-    
-    .btn-secondary:hover {
-        background: #4a4a4a !important;
-    }
-    
-    /* Модальное окно - темное */
-    .modal-content {
-        background: #2d2d2d !important;
-        border: 1px solid #4a4a4a !important;
-    }
-    
-    .modal-content h3 {
-        color: #e0e0e0 !important;
-    }
-    
-    .service-option {
-        background: #363636 !important;
-        border: 1px solid #4a4a4a !important;
-        color: #e0e0e0 !important;
-    }
-    
-    .service-option:hover {
-        background: #3a3a3a !important;
-    }
-    
-    .service-price {
-        color: #67b26f !important;
-    }
-    
-    .modal-actions .btn-primary,
-    .modal-actions .btn-secondary {
-        background: #404040 !important;
-        border: 1px solid #4a4a4a !important;
-        color: #e0e0e0 !important;
-    }
-    
-    .modal-actions .btn-primary:hover,
-    .modal-actions .btn-secondary:hover {
-        background: #4a4a4a !important;
-    }
-    
-    /* Футер */
-    .footer-text {
-        text-align: center;
-        margin: 30px 0;
-        opacity: 0.8;
-        color: #b0b0b0;
-    }
-    
-    /* Адаптация для мобильных */
-    @media screen and (max-width: 768px) {
-        .company-name {
-            font-size: 36px;
-        }
-        
-        .company-contacts {
-            flex-direction: column;
-            gap: 15px;
-        }
-        
-        .contact-item {
-            justify-content: center;
-        }
-        
-        .benefits-title {
-            font-size: 28px;
-        }
-        
-        .benefits-grid {
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-        
-        .calculator-container {
-            padding: 20px;
-        }
-        
-        .calculator-container h2.calculator-heading {
-            font-size: 28px;
-        }
-    }
-    
-    @media screen and (max-width: 480px) {
-        .company-name {
-            font-size: 28px;
-        }
-        
-        .contact-item span {
-            font-size: 16px;
-        }
-        
-        .benefit-card {
-            padding: 20px 15px;
-        }
-    }
-
-    /* Дополнительные стили для мобильной версии калькулятора */
-    @media screen and (max-width: 768px) {
-        .calculator-wrapper {
-            padding-left: 10px !important;
-            padding-right: 10px !important;
-            width: 100% !important;
-            max-width: 100vw !important;
-            overflow-x: hidden !important;
-        }
-        
-        .calculator-container {
-            padding: 15px !important;
-            margin: 15px 0 !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            border-radius: 15px !important;
-        }
-        
-        .calculator-container h2.calculator-heading {
-            font-size: 24px !important;
-            margin-bottom: 20px !important;
-        }
-        
-        .projections-grid {
-            grid-template-columns: 1fr !important;
-            gap: 15px !important;
-            width: 100% !important;
-        }
-        
-        .projection-card {
-            width: 100% !important;
-            padding: 10px !important;
-        }
-        
-        .image-container {
-            width: 100% !important;
-        }
-        
-        .car-image,
-        .overlay-canvas {
-            width: 100% !important;
-            height: auto !important;
-        }
-        
-        .selected-parts-table {
-            font-size: 13px !important;
-        }
-        
-        .service-select {
-            width: 90px !important;
-            font-size: 12px !important;
-        }
-        
-        .action-buttons {
-            flex-direction: column !important;
-            gap: 10px !important;
-        }
-        
-        .action-buttons .btn {
-            width: 100% !important;
-            margin: 0 !important;
-        }
-    }    
-</style>
-<style>
-/* Стили для анимации карты */
-.contact-item {
-    cursor: pointer;
-    user-select: none;
-}
-
-.contact-item:hover #mapArrow {
-    opacity: 1;
-}
-
-#mapContainer {
-    transition: max-height 0.5s ease-in-out, margin-top 0.5s ease-in-out;
-}
-
-/* Адаптация для мобильных */
-@media screen and (max-width: 768px) {
-    #mapContainer iframe {
-        height: 300px;
-    }
-}
-</style>
 {% endblock %}
 
 {% block content %}
 <div class="calculator-wrapper">
-    <!-- Шапка с контактами -->
-    <div class="company-header">
-        <h1 class="company-name">Кузовной ремонт в Улан-Удэ</h1>
-        <p style="margin: 0 0 10px; color: #b0b0b0; font-size: 18px;">
-            Кузовной мастер — покраска, рихтовка и ремонт автомобилей после ДТП. Онлайн-расчёт стоимости.
-        </p>
-        <div class="company-contacts">
-            <div class="contact-item" onclick="toggleMap()" style="cursor: pointer;">
-                <i class="fas fa-map-marker-alt"></i>
+    <section class="cx-hero company-header">
+        <p class="cx-eyebrow">Кузовной мастер / Улан-Удэ</p>
+        <div class="cx-hero__main">
+            <h1 class="cx-hero__title company-name">Кузовной ремонт в Улан-Удэ</h1>
+            <p class="cx-hero__lead company-lead">
+                Покраска, рихтовка и ремонт автомобилей после ДТП. Выберите деталь на схеме — калькулятор покажет стоимость.
+            </p>
+        </div>
+
+        <div class="cx-hero__stats company-contacts">
+            <div class="contact-item" onclick="toggleMap()" role="button" tabindex="0">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
                 <span>Жердева, 10в, к1</span>
-                <i class="fas fa-chevron-down" id="mapArrow" style="margin-left: 5px; font-size: 14px; transition: transform 0.3s;"></i>
+                <svg id="mapArrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div class="contact-item">
-                <i class="fas fa-phone"></i>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
                 <a href="tel:+79937371595">8 (993) 737-15-95</a>
             </div>
             <div class="contact-item">
-                <i class="fas fa-clock"></i>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                 <span>Ежедневно 9:00 - 20:00</span>
             </div>
         </div>
-        
-        <!-- Скрытая карта -->
-        <div id="mapContainer" style="max-height: 0; overflow: hidden; transition: max-height 0.5s ease-in-out; margin-top: 0;">
-            <div style="margin-top: 20px; border-radius: 15px; overflow: hidden; border: 1px solid #4a4a4a;">
-                <iframe src="https://yandex.ru/map-widget/v1/?z=18&ol=biz&oid=204897743216" 
-                        width="100%" 
-                        height="400" 
+
+        <div id="mapContainer" class="map-container">
+            <div class="map-frame">
+                <iframe src="https://yandex.ru/map-widget/v1/?z=18&ol=biz&oid=204897743216"
+                        width="100%"
+                        height="400"
                         frameborder="0"
                         style="display: block;">
                 </iframe>
             </div>
         </div>
-    </div>
-<!-- Кнопки действий -->
-<div class="action-buttons" style="display: flex; gap: 20px; justify-content: center; margin: 30px 0;">
-    <button type="button" class="btn btn-primary" onclick="showAppointmentModal()" style="font-size: 18px; padding: 15px 30px;">
-        <i class="fas fa-calendar-check"></i> Записаться на осмотр
-    </button>
-    <button type="button" class="btn btn-secondary" onclick="showCallbackModal()" style="font-size: 18px; padding: 15px 30px;">
-        <i class="fas fa-phone"></i> Заказать звонок
-    </button>
-</div>
+    </section>
 
-<!-- Модальное окно для записи -->
-<div id="appointmentModal" class="modal" style="display: none;">
-    <div class="modal-content" style="max-width: 500px;">
-        <h3><i class="fas fa-calendar-check"></i> Запись на осмотр</h3>
-        <form id="appointmentForm" method="post" action="/calculator/api/create-appointment/">
-            {% csrf_token %}
-            <div style="margin-bottom: 15px;">
-                <label style="display: block; margin-bottom: 5px; color: #e0e0e0;">Дата:</label>
-                <input type="date" name="date" required style="width: 100%; padding: 10px; background: #363636; border: 1px solid #4a4a4a; color: #e0e0e0; border-radius: 5px;">
-            </div>
-            <div style="margin-bottom: 15px;">
-                <label style="display: block; margin-bottom: 5px; color: #e0e0e0;">Время:</label>
-                <select name="time_slot" required style="width: 100%; padding: 10px; background: #363636; border: 1px solid #4a4a4a; color: #e0e0e0; border-radius: 5px;">
-                    <option value="10:00-12:00">10:00 - 12:00</option>
-                    <option value="12:00-14:00">12:00 - 14:00</option>
-                    <option value="14:00-16:00">14:00 - 16:00</option>
-                    <option value="16:00-18:00">16:00 - 18:00</option>
-                    <option value="18:00-20:00">18:00 - 20:00</option>
-                </select>
-            </div>
-            <div style="margin-bottom: 15px;">
-                <label style="display: block; margin-bottom: 5px; color: #e0e0e0;">Ваше имя:</label>
-                <input type="text" name="name" required style="width: 100%; padding: 10px; background: #363636; border: 1px solid #4a4a4a; color: #e0e0e0; border-radius: 5px;">
-            </div>
-            <div style="margin-bottom: 15px;">
-                <label style="display: block; margin-bottom: 5px; color: #e0e0e0;">Телефон:</label>
-                <input type="tel" name="phone" required placeholder="+7 (999) 123-45-67" style="width: 100%; padding: 10px; background: #363636; border: 1px solid #4a4a4a; color: #e0e0e0; border-radius: 5px;">
-            </div>
-            <div style="margin-bottom: 20px;">
-                <label style="display: block; margin-bottom: 5px; color: #e0e0e0;">Марка авто:</label>
-                <input type="text" name="car_model" placeholder="Например: Toyota Camry" style="width: 100%; padding: 10px; background: #363636; border: 1px solid #4a4a4a; color: #e0e0e0; border-radius: 5px;">
-            </div>
-            <div style="display: flex; gap: 10px; justify-content: flex-end;">
-                <button type="button" onclick="closeModal('appointmentModal')" class="btn btn-secondary">Отмена</button>
-                <button type="submit" class="btn btn-primary">Записаться</button>
-            </div>
-        </form>
+    <!-- Кнопки действий -->
+    <div class="action-buttons cx-page">
+        <button type="button" class="cx-btn cx-btn--primary btn btn-primary" onclick="showAppointmentModal()">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 10h16M9 3v4M15 3v4M9 14l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Записаться на осмотр
+        </button>
+        <button type="button" class="cx-btn cx-btn--ghost btn btn-secondary" onclick="showCallbackModal()">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            Заказать звонок
+        </button>
     </div>
-</div>
 
-<!-- Модальное окно для звонка -->
-<div id="callbackModal" class="modal" style="display: none;">
-    <div class="modal-content" style="max-width: 400px;">
-        <h3><i class="fas fa-phone"></i> Заказать звонок</h3>
-        <form id="callbackForm" method="post" action="/calculator/api/create-callback/">
-            {% csrf_token %}
-            <div style="margin-bottom: 15px;">
-                <label style="display: block; margin-bottom: 5px; color: #e0e0e0;">Ваше имя:</label>
-                <input type="text" name="name" required style="width: 100%; padding: 10px; background: #363636; border: 1px solid #4a4a4a; color: #e0e0e0; border-radius: 5px;">
-            </div>
-            <div style="margin-bottom: 20px;">
-                <label style="display: block; margin-bottom: 5px; color: #e0e0e0;">Телефон:</label>
-                <input type="tel" name="phone" required placeholder="+7 (999) 123-45-67" style="width: 100%; padding: 10px; background: #363636; border: 1px solid #4a4a4a; color: #e0e0e0; border-radius: 5px;">
-            </div>
-            <div style="display: flex; gap: 10px; justify-content: flex-end;">
-                <button type="button" onclick="closeModal('callbackModal')" class="btn btn-secondary">Отмена</button>
-                <button type="submit" class="btn btn-primary">Заказать</button>
-            </div>
-        </form>
+    <!-- Модальное окно для записи -->
+    <div id="appointmentModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Запись на осмотр</h3>
+            <form id="appointmentForm" method="post" action="/calculator/api/create-appointment/">
+                {% csrf_token %}
+                <div class="cx-field">
+                    <label>Дата:</label>
+                    <input type="date" name="date" required>
+                </div>
+                <div class="cx-field">
+                    <label>Время:</label>
+                    <select name="time_slot" required>
+                        <option value="10:00-12:00">10:00 - 12:00</option>
+                        <option value="12:00-14:00">12:00 - 14:00</option>
+                        <option value="14:00-16:00">14:00 - 16:00</option>
+                        <option value="16:00-18:00">16:00 - 18:00</option>
+                        <option value="18:00-20:00">18:00 - 20:00</option>
+                    </select>
+                </div>
+                <div class="cx-field">
+                    <label>Ваше имя:</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="cx-field">
+                    <label>Телефон:</label>
+                    <input type="tel" name="phone" required placeholder="+7 (999) 123-45-67">
+                </div>
+                <div class="cx-field">
+                    <label>Марка авто:</label>
+                    <input type="text" name="car_model" placeholder="Например: Toyota Camry">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeModal('appointmentModal')" class="btn btn-secondary">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Записаться</button>
+                </div>
+            </form>
+        </div>
     </div>
-</div>
+
+    <!-- Модальное окно для звонка -->
+    <div id="callbackModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Заказать звонок</h3>
+            <form id="callbackForm" method="post" action="/calculator/api/create-callback/">
+                {% csrf_token %}
+                <div class="cx-field">
+                    <label>Ваше имя:</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="cx-field">
+                    <label>Телефон:</label>
+                    <input type="tel" name="phone" required placeholder="+7 (999) 123-45-67">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeModal('callbackModal')" class="btn btn-secondary">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Заказать</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- Калькулятор -->
-    <div class="calculator-container">
-        <h2 class="calculator-heading">Калькулятор кузовного ремонта: выберите деталь кузова</h2>
-        
-        <!-- Блок с сообщениями -->
+    <section class="calculator-container cx-page">
+        <div class="cx-section-head">
+            <span class="cx-section-head__index">01</span>
+            <div>
+                <h2 class="cx-section-head__title calculator-heading">Калькулятор кузовного ремонта: выберите деталь кузова</h2>
+                <p class="cx-section-head__note">Нажмите на деталь на схеме, выберите вид работ и посмотрите предварительную стоимость.</p>
+            </div>
+        </div>
+
         {% if messages %}
         <div class="messages">
             {% for message in messages %}
@@ -635,18 +141,16 @@
             {% endfor %}
         </div>
         {% endif %}
-        
-        <!-- Блок с проекциями -->
+
         <div class="projections-grid">
             {% for projection in projections %}
             <div class="projection-card" data-projection-id="{{ projection.id }}">
-        <!--        <h3>{{ projection.name }}</h3>       -->
                 <div class="image-container">
-                    <img src="{{ projection.image.url }}" 
-                         alt="Схема кузова {{ car_model.name }} — {{ projection.name }}: выберите деталь для расчёта кузовного ремонта в Улан-Удэ" 
+                    <img src="{{ projection.image.url }}"
+                         alt="Схема кузова {{ car_model.name }} — {{ projection.name }}: выберите деталь для расчёта кузовного ремонта в Улан-Удэ"
                          class="car-image"
                          id="projection-{{ projection.id }}-image">
-                    <canvas class="overlay-canvas" 
+                    <canvas class="overlay-canvas"
                             id="projection-{{ projection.id }}-canvas"
                             width="{{ projection.image.width }}"
                             height="{{ projection.image.height }}"
@@ -665,123 +169,135 @@
             </div>
             {% endfor %}
         </div>
-        
-        <!-- Список выбранных деталей -->
+
         <div class="selected-parts-section">
             <h2>Выбранные детали</h2>
-            
+
             {% if selected_parts %}
-            <table class="selected-parts-table">
-                <thead>
-                    <tr>
-                        <th>Деталь</th>
-                        <th>Услуга</th>
-                        <th>Стоимость</th>
-                        <th>Действия</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for item in selected_parts %}
-                    <tr>
-                        <td>{{ item.part.name }}</td>
-                        <td>
-                            <form method="post" action="{% url 'calculator:update_service' item.id %}" class="service-form">
-                                {% csrf_token %}
-                                <select name="service_id" onchange="this.form.submit()" class="service-select">
-                                    {% for service in services %}
-                                    <option value="{{ service.id }}" {% if service.id == item.service.id %}selected{% endif %}>
-                                        {{ service.name }}
-                                    </option>
-                                    {% endfor %}
-                                </select>
-                            </form>
-                        </td>
-                        <td class="price">{{ item.price }} ₽</td>
-                        <td>
-                            <form method="post" action="{% url 'calculator:remove_part' item.id %}" class="remove-form">
-                                {% csrf_token %}
-                                <button type="submit" class="remove-btn" onclick="return confirm('Удалить деталь из расчета?')">✕</button>
-                            </form>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td colspan="2"><strong>Итого:</strong></td>
-                        <td colspan="2"><strong class="total-price">{{ total_price }} ₽</strong></td>
-                    </tr>
-                </tfoot>
-            </table>
+            <div class="selected-parts-scroll">
+                <table class="selected-parts-table">
+                    <thead>
+                        <tr>
+                            <th>Деталь</th>
+                            <th>Услуга</th>
+                            <th>Стоимость</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in selected_parts %}
+                        <tr>
+                            <td>{{ item.part.name }}</td>
+                            <td>
+                                <form method="post" action="{% url 'calculator:update_service' item.id %}" class="service-form">
+                                    {% csrf_token %}
+                                    <select name="service_id" onchange="this.form.submit()" class="service-select">
+                                        {% for service in services %}
+                                        <option value="{{ service.id }}" {% if service.id == item.service.id %}selected{% endif %}>
+                                            {{ service.name }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                </form>
+                            </td>
+                            <td class="price">{{ item.price }} ₽</td>
+                            <td>
+                                <form method="post" action="{% url 'calculator:remove_part' item.id %}" class="remove-form">
+                                    {% csrf_token %}
+                                    <button type="submit" class="remove-btn" onclick="return confirm('Удалить деталь из расчета?')" aria-label="Удалить деталь">✕</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2"><strong>Итого:</strong></td>
+                            <td colspan="2"><strong class="total-price">{{ total_price }} ₽</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
             {% else %}
             <p class="no-parts">Нажмите на деталь на изображении, чтобы добавить её в расчет</p>
             {% endif %}
-            <h3>*Точную стоимость можно узнать у мастера при прохождении визуального осмотра. Цена может немного меняться в большую или меньшую сторону.</h3>
+            <p class="calculator-note">*Точную стоимость можно узнать у мастера при прохождении визуального осмотра. Цена может немного меняться в большую или меньшую сторону.</p>
         </div>
-        
-        <!-- Кнопки -->
+
         {% if selected_parts %}
         <div class="actions">
             <button onclick="window.print()" class="btn btn-secondary">
-                <i class="fas fa-print"></i> Распечатать
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9V4h10v5M7 18H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                Распечатать
             </button>
             <button onclick="location.reload()" class="btn btn-primary">
-                <i class="fas fa-redo"></i> Новый расчет
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 11-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Новый расчет
             </button>
         </div>
         {% endif %}
-    </div>
+    </section>
 
     <!-- Преимущества и гарантии -->
-    <div class="benefits-section">
-        <h2 class="benefits-title">Почему выбирают нас</h2>
+    <section class="benefits-section">
+        <div class="cx-section-head">
+            <span class="cx-section-head__index">02</span>
+            <div>
+                <h2 class="cx-section-head__title benefits-title">Почему выбирают нас</h2>
+            </div>
+        </div>
         <div class="benefits-grid">
             <div class="benefit-card">
                 <div class="benefit-icon">
-                    <i class="fas fa-certificate"></i>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 13.5L7.5 21l4.5-2.3L16.5 21 15 13.5M10 9l1.5 1.5L14 7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </div>
                 <h3>Гарантия на проделанные работы</h3>
                 <p>На все виды работ предоставляем гарантию. Используем только качественные материалы и современное оборудование.</p>
             </div>
-            
+
             <div class="benefit-card">
                 <div class="benefit-icon">
-                    <i class="fas fa-ruble-sign"></i>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 8.5l3-2 3 2M9 11h6M9 14h6M12 6.5V17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                 </div>
                 <h3>Прозрачные цены</h3>
                 <p>Калькулятор покажет стоимость до начала осмотра. Никаких скрытых платежей.</p>
             </div>
-            
+
             <div class="benefit-card">
                 <div class="benefit-icon">
-                    <i class="fas fa-paint-roller"></i>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="14" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M18 8h2v3h-9v2M11 16v4M7 20h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </div>
                 <h3>Качественная покраска</h3>
                 <p>Современная покрасочная камера, профессиональные материалы.</p>
             </div>
-            
+
             <div class="benefit-card">
                 <div class="benefit-icon">
-                    <i class="fas fa-car"></i>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 15l1.6-5A2 2 0 017.5 8.5h9A2 2 0 0118.4 10L20 15v4h-2.5v-1.5h-11V19H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7.5" cy="15" r="1.2" fill="currentColor"/><circle cx="16.5" cy="15" r="1.2" fill="currentColor"/></svg>
                 </div>
                 <h3>Любые марки авто</h3>
                 <p>Работаем с отечественными и иностранными автомобилями. Большой опыт ремонта всех марок.</p>
             </div>
-            
+
             <div class="benefit-card">
                 <div class="benefit-icon">
-                    <i class="fas fa-shield-alt"></i>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v6c0 4.2-2.9 7.5-7 9-4.1-1.5-7-4.8-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </div>
                 <h3>Бесплатная диагностика</h3>
                 <p>Приехали к нам - осмотр и консультация бесплатно. Честно расскажем о необходимых работах.</p>
             </div>
         </div>
-    </div>
-    
+    </section>
+
     <!-- Текст для поисковых систем -->
-    <div class="benefits-section">
-        <h2 class="benefits-title">Кузовной ремонт автомобилей в Улан-Удэ</h2>
-        <div style="max-width: 900px; margin: 0 auto; color: #b0b0b0; line-height: 1.7; font-size: 16px;">
+    <section class="benefits-section seo-section">
+        <div class="cx-section-head">
+            <span class="cx-section-head__index">03</span>
+            <div>
+                <h2 class="cx-section-head__title benefits-title">Кузовной ремонт автомобилей в Улан-Удэ</h2>
+            </div>
+        </div>
+        <div class="seo-text">
             <p>
                 «Кузовной мастер» — автосервис в Улан-Удэ, специализирующийся на кузовном ремонте
                 автомобилей любых марок. Мы выполняем покраску, рихтовку, сварочные работы и
@@ -793,8 +309,8 @@
                 выберите деталь на схеме автомобиля и вид работы — калькулятор покажет цену.
                 Точная стоимость определяется мастером после бесплатного визуального осмотра.
             </p>
-            <h3 style="color: #e0e0e0; margin-top: 25px;">Какие работы мы выполняем</h3>
-            <ul style="padding-left: 20px;">
+            <h3>Какие работы мы выполняем</h3>
+            <ul>
                 <li>Покраска деталей кузова и локальный ремонт ЛКП;</li>
                 <li>рихтовка вмятин и ремонт геометрии кузова;</li>
                 <li>кузовной ремонт после ДТП и восстановление аварийных автомобилей;</li>
@@ -808,13 +324,12 @@
                 8 (993) 737-15-95.
             </p>
         </div>
-    </div>
+    </section>
 
-    <!-- Дополнительная информация -->
-    <div class="footer-text">
-        <p>© 2026 Кузовной мастер. Все права защищены.</p>
-        <p>Улан-Удэ, Жердева, 10в, к1 | Телефон: 8 (993) 737-15-95</p>
-    </div>
+    <footer class="cx-footer footer-text">
+        <span>© 2026 Кузовной мастер. Все права защищены.</span>
+        <span>Улан-Удэ, Жердева, 10в, к1 | Телефон: 8 (993) 737-15-95</span>
+    </footer>
 </div>
 
 <!-- Скрытые данные для JavaScript -->
@@ -836,17 +351,13 @@
 function toggleMap() {
     const mapContainer = document.getElementById('mapContainer');
     const mapArrow = document.getElementById('mapArrow');
-    
-    if (mapContainer.style.maxHeight === '0px' || mapContainer.style.maxHeight === '') {
-        // Открываем карту
-        mapContainer.style.maxHeight = '500px';
-        mapContainer.style.marginTop = '20px';
-        mapArrow.style.transform = 'rotate(180deg)';
-    } else {
-        // Закрываем карту
-        mapContainer.style.maxHeight = '0';
-        mapContainer.style.marginTop = '0';
+
+    if (mapContainer.classList.contains('open')) {
+        mapContainer.classList.remove('open');
         mapArrow.style.transform = 'rotate(0deg)';
+    } else {
+        mapContainer.classList.add('open');
+        mapArrow.style.transform = 'rotate(180deg)';
     }
 }
 </script>

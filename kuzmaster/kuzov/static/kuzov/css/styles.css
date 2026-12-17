@@ -75,7 +75,8 @@ ul.list-articles li {
 .clear {clear: both;}
 
 .header {
-	background: #3F4137;
+	background: #e9e4da;
+	border-bottom: 1px solid rgba(24, 23, 20, 0.14);
 	height: 60px;
 	overflow-x: auto;
 	white-space: nowrap;
@@ -107,7 +108,7 @@ ul.mainmenu {
 	margin: 0;
 	padding: 0;
 	height: 60px;
-	color: #fdc073;
+	color: #181714;
 	font-size: 20px;
 	overflow: hidden;
 }
@@ -119,11 +120,11 @@ ul.mainmenu li.logo {margin: 0;}
 ul.mainmenu li.last {float: right;}
 
 ul.mainmenu li a {
-	color: #fdc073;
+	color: #181714;
 	text-decoration: none;
 }
 ul.mainmenu li a:hover {
-	color: #FDA83D;
+	color: #b64b2a;
 }
 
 .panelitems {

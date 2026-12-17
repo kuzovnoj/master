@@ -21,8 +21,33 @@ def gallery_view(request):
     elif brand_id:
         images = images.filter(car_model__brand_id=brand_id)
     
-    # Берем первые 12 изображений (можно настроить пагинацию)
-    images = images[:12]
+    images = images.order_by(
+        'car_model__brand__order',
+        'car_model__brand__name',
+        'car_model__order',
+        'car_model__name',
+        '-created_at',
+    )
+    
+    # Группируем работы по модели автомобиля для горизонтальных лент
+    groups = []
+    by_model = {}
+    for image in images:
+        model = image.car_model
+        if model.pk not in by_model:
+            group = {
+                'model': model,
+                'brand': model.brand,
+                'images': [],
+            }
+            by_model[model.pk] = group
+            groups.append(group)
+        by_model[model.pk]['images'].append(image)
+    
+    for index, group in enumerate(groups, start=1):
+        group['index'] = index
+    
+    photo_count = sum(len(group['images']) for group in groups)
     
     # Форма фильтрации
     form = FilterForm(request.GET or None)
@@ -36,7 +61,9 @@ def gallery_view(request):
 
     context = {
         'title': 'Галерея работ',
-        'images': images,
+        'groups': groups,
+        'model_count': len(groups),
+        'photo_count': photo_count,
         'form': form,
         'selected_brand': brand_id,
         'selected_model': model_id,

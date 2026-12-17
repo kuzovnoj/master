@@ -3,238 +3,38 @@
 
 {% block title %}Примеры кузовного ремонта в Улан-Удэ — фото до и после | Кузовной мастер{% endblock %}
 {% block og_title %}Примеры кузовного ремонта в Улан-Удэ — фото до и после | Кузовной мастер{% endblock %}
+{% block body_class %}client-page{% endblock %}
 
 {% block extra_css %}
-<style>
-    body {
-        font-family: 'Roboto', sans-serif;
-        background: #1a1a1a;
-        min-height: 100vh;
-        color: #e0e0e0;
-    }
-
-    .gallery-container {
-        max-width: 1400px;
-        margin: 0 auto;
-        padding: 20px;
-    }
-    
-    /* Фильтры */
-    .filter-section {
-        background: #2d2d2d;
-        border-radius: 20px;
-        padding: 30px;
-        margin-bottom: 30px;
-        border: 1px solid #404040;
-    }
-    
-    .filter-title {
-        color: #e0e0e0;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 24px;
-        margin-bottom: 20px;
-        text-align: center;
-    }
-    
-    .filter-form {
-        display: flex;
-        gap: 20px;
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-    
-    .filter-group {
-        flex: 1;
-        min-width: 200px;
-    }
-    
-    .filter-group label {
-        display: block;
-        color: #b0b0b0;
-        margin-bottom: 8px;
-        font-size: 14px;
-    }
-    
-    .filter-group select {
-        width: 100%;
-        padding: 12px;
-        background: #363636;
-        border: 1px solid #4a4a4a;
-        color: #e0e0e0;
-        border-radius: 10px;
-        font-size: 16px;
-        cursor: pointer;
-    }
-    
-    .filter-group select:focus {
-        outline: none;
-        border-color: #4a90e2;
-    }
-    
-    .filter-btn {
-        align-self: flex-end;
-        background: linear-gradient(135deg, #4a90e2, #67b26f);
-        color: white;
-        border: none;
-        padding: 12px 30px;
-        border-radius: 10px;
-        font-size: 16px;
-        cursor: pointer;
-        transition: transform 0.3s;
-        margin-bottom: 1px;
-    }
-    
-    .filter-btn:hover {
-        transform: translateY(-2px);
-    }
-    
-    /* Сетка галереи */
-    .gallery-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-        gap: 30px;
-    }
-    
-    .gallery-item {
-        background: #2d2d2d;
-        border-radius: 20px;
-        overflow: hidden;
-        border: 1px solid #404040;
-        transition: transform 0.3s, box-shadow 0.3s;
-    }
-    
-    .gallery-item:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    }
-    
-    .image-pair {
-        display: flex;
-        position: relative;
-        height: 250px;
-    }
-    
-    .before-image,
-    .after-image {
-        flex: 1;
-        position: relative;
-        overflow: hidden;
-    }
-    
-    .before-image {
-        border-right: 2px solid #404040;
-    }
-    
-    .before-image img,
-    .after-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.5s;
-    }
-    
-    .gallery-item:hover .before-image img,
-    .gallery-item:hover .after-image img {
-        transform: scale(1.05);
-    }
-    
-    .image-label {
-        position: absolute;
-        top: 10px;
-        padding: 5px 15px;
-        font-size: 14px;
-        font-weight: bold;
-        border-radius: 20px;
-        z-index: 2;
-    }
-    
-    .before-label {
-        left: 10px;
-        background: rgba(220, 53, 69, 0.9);
-        color: white;
-    }
-    
-    .after-label {
-        right: 10px;
-        background: rgba(40, 167, 69, 0.9);
-        color: white;
-    }
-    
-    .item-info {
-        padding: 20px;
-    }
-    
-    .car-info {
-        font-size: 18px;
-        font-weight: bold;
-        color: #e0e0e0;
-        margin-bottom: 5px;
-    }
-    
-    .car-model {
-        color: #4a90e2;
-    }
-    
-    .description {
-        color: #b0b0b0;
-        font-size: 14px;
-        margin: 0;
-    }
-    
-    .no-images {
-        text-align: center;
-        padding: 60px;
-        background: #2d2d2d;
-        border-radius: 20px;
-        border: 1px solid #404040;
-    }
-    
-    .no-images i {
-        font-size: 60px;
-        color: #4a4a4a;
-        margin-bottom: 20px;
-    }
-    
-    .no-images p {
-        color: #b0b0b0;
-        font-size: 18px;
-    }
-    
-    /* Адаптивность */
-    @media screen and (max-width: 768px) {
-        .gallery-grid {
-            grid-template-columns: 1fr;
-        }
-        
-        .image-pair {
-            height: 200px;
-        }
-        
-        .filter-form {
-            flex-direction: column;
-        }
-        
-        .filter-group {
-            width: 100%;
-        }
-        
-        .filter-btn {
-            width: 100%;
-        }
-    }
-</style>
+<link rel="stylesheet" href="{% static 'kuzov/css/client-theme.css' %}">
+<link rel="stylesheet" href="{% static 'gallery/css/gallery.css' %}">
 {% endblock %}
 
 {% block content %}
 <div class="gallery-container">
+    <header class="cx-hero">
+        <p class="cx-eyebrow">Галерея работ / Улан-Удэ</p>
+        <div class="cx-hero__main">
+            <h1 class="cx-hero__title">Примеры кузовного ремонта</h1>
+            <p class="cx-hero__lead">
+                Фотографии выполненных работ по покраске, рихтовке и ремонту автомобилей после ДТП — до и после.
+                Выберите марку и модель, листайте фотографии вбок.
+            </p>
+        </div>
+        <div class="cx-hero__stats">
+            <div class="cx-stat">
+                <span class="cx-stat__value">{{ model_count|stringformat:"02d" }}</span>
+                <span class="cx-stat__label">моделей</span>
+            </div>
+            <div class="cx-stat">
+                <span class="cx-stat__value">{{ photo_count|stringformat:"02d" }}</span>
+                <span class="cx-stat__label">работ</span>
+            </div>
+        </div>
+    </header>
+
     <!-- Фильтры -->
-    <div class="filter-section">
-        <h1 class="filter-title">Примеры кузовного ремонта в Улан-Удэ</h1>
-        <p style="text-align: center; color: #b0b0b0; margin: 0 0 25px;">
-            Фотографии выполненных работ по покраске, рихтовке и ремонту автомобилей после ДТП — до и после.
-        </p>
-        <h2 class="filter-title">Выберите автомобиль</h2>
-        
+    <section class="gallery-filters cx-page">
         <form method="get" class="filter-form">
             <div class="filter-group">
                 <label for="brand-select">Марка</label>
@@ -247,7 +47,7 @@
                     {% endfor %}
                 </select>
             </div>
-            
+
             <div class="filter-group">
                 <label for="model-select">Модель</label>
                 <select name="model" id="model-select">
@@ -261,74 +61,87 @@
                     {% endif %}
                 </select>
             </div>
-            
-            <button type="submit" class="filter-btn">
-                <i class="fas fa-search"></i> Показать
+
+            <button type="submit" class="cx-btn cx-btn--primary filter-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                Показать
             </button>
         </form>
-    </div>
-    
-    <!-- Галерея -->
-    <div class="gallery-grid">
-        {% for image in images %}
-        <div class="gallery-item">
-            <div class="image-pair">
-                <div class="before-image">
-                    <img src="{{ image.before_image.url }}" loading="lazy" alt="Кузовной ремонт {{ image.car_model.brand.name }} {{ image.car_model.name }} в Улан-Удэ — фото до ремонта">
-                    <span class="image-label before-label">ДО</span>
-                </div>
-                <div class="after-image">
-                    <img src="{{ image.after_image.url }}" loading="lazy" alt="Кузовной ремонт {{ image.car_model.brand.name }} {{ image.car_model.name }} в Улан-Удэ — фото после ремонта">
-                    <span class="image-label after-label">ПОСЛЕ</span>
+    </section>
+
+    <!-- Галерея по моделям -->
+    <main class="themes" aria-label="Галерея работ">
+        {% for group in groups %}
+        <section class="theme" id="model-{{ group.model.id }}" aria-labelledby="model-{{ group.model.id }}-title">
+            <div class="theme__head">
+                <span class="theme__index" aria-hidden="true">{{ group.index|stringformat:"02d" }}</span>
+                <div class="theme__heading">
+                    <h2 class="theme__title" id="model-{{ group.model.id }}-title">
+                        {{ group.brand.name }} {{ group.model.name }}
+                    </h2>
+                    <p class="theme__note">
+                        {{ group.images|length }} фото — до и после
+                    </p>
                 </div>
             </div>
-            <div class="item-info">
-                <div class="car-info">
-                    <span class="car-brand">{{ image.car_model.brand.name }}</span>
-                    <span class="car-model">{{ image.car_model.name }}</span>
+
+            <div class="theme__rail-shell">
+                <button class="rail-button rail-button--prev" type="button" aria-label="Предыдущая фотография">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+
+                <div class="rail" role="region" tabindex="0" aria-label="{{ group.brand.name }} {{ group.model.name }} — фотографии">
+                    {% for image in group.images %}
+                    <figure class="slide">
+                        <div class="slide__frame">
+                            <div class="pair">
+                                <div class="pair__half">
+                                    <img src="{{ image.before_image.url }}" loading="lazy" alt="Кузовной ремонт {{ group.brand.name }} {{ group.model.name }} в Улан-Удэ — фото до ремонта">
+                                    <span class="pair__label pair__label--before">ДО</span>
+                                </div>
+                                <div class="pair__half">
+                                    <img src="{{ image.after_image.url }}" loading="lazy" alt="Кузовной ремонт {{ group.brand.name }} {{ group.model.name }} в Улан-Удэ — фото после ремонта">
+                                    <span class="pair__label pair__label--after">ПОСЛЕ</span>
+                                </div>
+                            </div>
+                            {% if image.description %}
+                            <figcaption class="slide__caption">{{ image.description }}</figcaption>
+                            {% endif %}
+                        </div>
+                    </figure>
+                    {% endfor %}
                 </div>
-                {% if image.description %}
-                <p class="description">{{ image.description }}</p>
-                {% endif %}
+
+                <button class="rail-button rail-button--next" type="button" aria-label="Следующая фотография">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
             </div>
-        </div>
+
+            <div class="theme__footer">
+                <span class="theme__counter" aria-hidden="true"></span>
+                <span class="theme__progress" aria-hidden="true">
+                    <span class="theme__progress-bar"></span>
+                </span>
+            </div>
+        </section>
         {% empty %}
-        <div class="no-images">
-            <i class="fas fa-images"></i>
+        <div class="no-images cx-page">
             <p>Пока нет фотографий для выбранной модели</p>
         </div>
         {% endfor %}
-    </div>
-</div>
+    </main>
 
-<script>
-    // AJAX загрузка моделей при выборе марки
-    document.getElementById('brand-select').addEventListener('change', function() {
-        const brandId = this.value;
-        const modelSelect = document.getElementById('model-select');
-        
-        if (!brandId) {
-            // Если выбрана "Все марки", очищаем модели
-            modelSelect.innerHTML = '<option value="">Все модели</option>';
-            return;
-        }
-        
-        // Загружаем модели через AJAX
-        fetch(`/gallery/load-models/?brand_id=${brandId}`)
-            .then(response => response.json())
-            .then(models => {
-                modelSelect.innerHTML = '<option value="">Все модели</option>';
-                models.forEach(model => {
-                    const option = document.createElement('option');
-                    option.value = model.id;
-                    option.textContent = model.name;
-                    modelSelect.appendChild(option);
-                });
-            });
-    });
-</script>
+    <footer class="cx-footer">
+        <span>Кузовной мастер — галерея работ</span>
+        <span>Листайте вбок внутри каждой модели</span>
+    </footer>
+</div>
 {% endblock %}
 
 {% block extra_js %}
-<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+<script src="{% static 'gallery/js/gallery.js' %}"></script>
 {% endblock %}

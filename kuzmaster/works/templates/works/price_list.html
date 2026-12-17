@@ -3,383 +3,47 @@
 
 {% block title %}Цены на кузовной ремонт в Улан-Удэ — прайс-лист | Кузовной мастер{% endblock %}
 {% block og_title %}Цены на кузовной ремонт в Улан-Удэ — прайс-лист | Кузовной мастер{% endblock %}
+{% block body_class %}client-page{% endblock %}
 
 {% block extra_css %}
-<style>
-    body {
-        font-family: 'Roboto', sans-serif;
-        background: #1a1a1a;
-        min-height: 100vh;
-        color: #e0e0e0;
-    }
-
-    .price-container {
-        max-width: 1400px;
-        margin: 0 auto;
-        padding: 20px;
-    }
-    
-    /* Заголовок */
-    .price-header {
-        background: #2d2d2d;
-        border-radius: 20px;
-        padding: 40px;
-        margin-bottom: 30px;
-        text-align: center;
-        border: 1px solid #404040;
-    }
-    
-    .price-header h1 {
-        font-size: 36px;
-        margin-bottom: 15px;
-        background: linear-gradient(135deg, #4a90e2, #67b26f);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-    }
-    
-    .price-header p {
-        color: #b0b0b0;
-        font-size: 18px;
-        max-width: 600px;
-        margin: 0 auto;
-    }
-    
-    /* ДЕСКТОПНАЯ ВЕРСИЯ - колонки */
-    .price-desktop {
-        display: block;
-    }
-    
-    .categories-desktop {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr); /* 3 колонки */
-        gap: 25px;
-        margin-top: 20px;
-    }
-    
-    .category-column {
-        background: #2d2d2d;
-        border-radius: 20px;
-        overflow: hidden;
-        border: 1px solid #404040;
-        transition: transform 0.3s, box-shadow 0.3s;
-        height: fit-content;
-    }
-    
-    .category-column:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        border-color: #4a90e2;
-    }
-    
-    .category-header {
-        background: linear-gradient(135deg, #363636, #404040);
-        padding: 20px;
-        text-align: center;
-        border-bottom: 2px solid #4a90e2;
-    }
-    
-    .category-header i {
-        font-size: 40px;
-        margin-bottom: 10px;
-        background: linear-gradient(135deg, #4a90e2, #67b26f);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-    }
-    
-    .category-header h3 {
-        color: #e0e0e0;
-        font-size: 22px;
-        margin: 0;
-        font-weight: 500;
-    }
-    
-    .category-items {
-        padding: 15px;
-    }
-    
-    .price-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 12px 10px;
-        border-bottom: 1px solid #404040;
-        transition: background 0.2s;
-    }
-    
-    .price-row:last-child {
-        border-bottom: none;
-    }
-    
-    .price-row:hover {
-        background: #363636;
-        border-radius: 8px;
-        padding-left: 15px;
-        padding-right: 15px;
-    }
-    
-    .part-info {
-        display: flex;
-        flex-direction: column;
-    }
-    
-    .part-name {
-        color: #e0e0e0;
-        font-size: 16px;
-        font-weight: 500;
-    }
-    
-    .part-description {
-        color: #b0b0b0;
-        font-size: 12px;
-        margin-top: 2px;
-    }
-    
-    .part-price {
-        color: #67b26f;
-        font-size: 18px;
-        font-weight: bold;
-        white-space: nowrap;
-        background: rgba(103, 178, 111, 0.1);
-        padding: 4px 10px;
-        border-radius: 20px;
-    }
-    
-    .no-prices {
-        color: #b0b0b0;
-        font-size: 14px;
-        padding: 20px;
-        text-align: center;
-        background: #363636;
-        border-radius: 10px;
-    }
-    
-    /* МОБИЛЬНАЯ ВЕРСИЯ - горизонтальный скролл */
-    .price-mobile {
-        display: none;
-    }
-    
-    /* Индикаторы скролла */
-    .scroll-indicator {
-        position: relative;
-        margin: 10px 0 20px;
-    }
-    
-    .scroll-indicator-left,
-    .scroll-indicator-right {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 40px;
-        height: 40px;
-        background: linear-gradient(135deg, #4a90e2, #67b26f);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-size: 20px;
-        opacity: 0;
-        transition: opacity 0.3s;
-        pointer-events: none;
-        z-index: 10;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-    }
-    
-    .scroll-indicator-left {
-        left: 5px;
-    }
-    
-    .scroll-indicator-right {
-        right: 5px;
-    }
-    
-    .scroll-indicator-left.visible,
-    .scroll-indicator-right.visible {
-        opacity: 1;
-    }
-    
-    .categories-mobile-scroll {
-        overflow-x: auto;
-        overflow-y: hidden;
-        -webkit-overflow-scrolling: touch;
-        scroll-behavior: smooth;
-        padding: 5px 0 20px;
-        margin: 0 -5px;
-        scrollbar-width: none; /* Firefox */
-        -ms-overflow-style: none; /* IE/Edge */
-    }
-    
-    .categories-mobile-scroll::-webkit-scrollbar {
-        display: none; /* Chrome/Safari */
-    }
-    
-    .categories-mobile {
-        display: flex;
-        gap: 20px;
-        padding: 0 10px;
-        width: max-content;
-    }
-    
-    .mobile-column {
-        width: 280px;
-        background: #2d2d2d;
-        border-radius: 20px;
-        overflow: hidden;
-        border: 1px solid #404040;
-        flex-shrink: 0;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-    }
-    
-    /* Эффект "края" для указания возможности скролла */
-    .mobile-column:first-child {
-        position: relative;
-    }
-    
-    .mobile-column:first-child::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        right: -10px;
-        width: 20px;
-        height: 100%;
-        background: linear-gradient(90deg, rgba(26,26,26,0) 0%, rgba(26,26,26,0.5) 100%);
-        pointer-events: none;
-        opacity: 0.5;
-    }
-    
-    .mobile-column:last-child::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -10px;
-        width: 20px;
-        height: 100%;
-        background: linear-gradient(90deg, rgba(26,26,26,0.5) 0%, rgba(26,26,26,0) 100%);
-        pointer-events: none;
-        opacity: 0.5;
-    }
-    
-    .mobile-header {
-        background: linear-gradient(135deg, #363636, #404040);
-        padding: 15px;
-        text-align: center;
-        border-bottom: 2px solid #4a90e2;
-    }
-    
-    .mobile-header i {
-        font-size: 30px;
-        margin-bottom: 5px;
-        background: linear-gradient(135deg, #4a90e2, #67b26f);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-    }
-    
-    .mobile-header h3 {
-        color: #e0e0e0;
-        font-size: 18px;
-        margin: 5px 0 0;
-    }
-    
-    .mobile-items {
-        padding: 12px;
-        max-height: 350px;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-    }
-    
-    .mobile-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 10px 8px;
-        border-bottom: 1px solid #404040;
-    }
-    
-    .mobile-row:hover {
-        background: #363636;
-        border-radius: 8px;
-    }
-    
-    .mobile-part {
-        display: flex;
-        flex-direction: column;
-    }
-    
-    .mobile-part-name {
-        color: #e0e0e0;
-        font-size: 15px;
-        font-weight: 500;
-    }
-    
-    .mobile-part-desc {
-        color: #b0b0b0;
-        font-size: 11px;
-    }
-    
-    .mobile-price {
-        color: #67b26f;
-        font-size: 16px;
-        font-weight: bold;
-        background: rgba(103, 178, 111, 0.1);
-        padding: 3px 8px;
-        border-radius: 15px;
-    }
-    
-    /* Адаптивность */
-    @media screen and (max-width: 768px) {
-        .price-desktop {
-            display: none;
-        }
-        
-        .price-mobile {
-            display: block;
-        }
-        
-        .price-header h1 {
-            font-size: 28px;
-        }
-        
-        .price-header p {
-            font-size: 16px;
-        }
-    }
-    
-    @media screen and (max-width: 480px) {
-        .price-container {
-            padding: 10px;
-        }
-        
-        .price-header {
-            padding: 25px;
-        }
-        
-        .price-header h1 {
-            font-size: 24px;
-        }
-        
-        .mobile-column {
-            width: 260px;
-        }
-    }
-</style>
+<link rel="stylesheet" href="{% static 'kuzov/css/client-theme.css' %}">
+<link rel="stylesheet" href="{% static 'works/css/price_list.css' %}">
 {% endblock %}
 
 {% block content %}
 <div class="price-container">
-    <!-- Заголовок -->
-    <div class="price-header">
-        <h1>Кузовной ремонт в Улан-Удэ — цены и прайс-лист</h1>
-        <p>Стоимость кузовных работ указана как «от» и может варьироваться в зависимости от сложности работ и состояния автомобиля. Точную цену мастер назовёт после бесплатного осмотра на Жердева, 10в, к1.</p>
-    </div>
-    
-    <!-- ДЕСКТОПНАЯ ВЕРСИЯ - колонки -->
-    <div class="price-desktop">
-        <div class="categories-desktop">
+    <header class="cx-hero price-header">
+        <p class="cx-eyebrow">Услуги и цены / Улан-Удэ</p>
+        <div class="cx-hero__main">
+            <h1 class="cx-hero__title">Цены и прайс-лист</h1>
+            <p class="cx-hero__lead">
+                Стоимость кузовных работ указана как «от» и может варьироваться в зависимости от сложности работ и состояния автомобиля. Точную цену мастер назовёт после бесплатного осмотра на Жердева, 10в, к1.
+            </p>
+        </div>
+        <div class="cx-hero__stats">
+            <div class="cx-stat">
+                <span class="cx-stat__value">{{ categories|length|stringformat:"02d" }}</span>
+                <span class="cx-stat__label">категорий</span>
+            </div>
+            <div class="cx-stat">
+                <span class="cx-stat__value">9–20</span>
+                <span class="cx-stat__label">ежедневно</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="categories-nav-wrap cx-page">
+        <button type="button" class="categories-nav categories-nav--prev" id="categoriesPrev" aria-label="Предыдущая категория">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+        <div class="price-categories" id="priceCategories">
             {% for category in categories %}
-            <div class="category-column">
+            <section class="category-column">
                 <div class="category-header">
-                    <i class="fas {{ category.icon }}"></i>
-                    <h3>{{ category.name }}</h3>
+                    <span class="category-index" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+                    <h2 class="category-title">{{ category.name }}</h2>
                 </div>
                 <div class="category-items">
                     {% if category.items %}
@@ -400,110 +64,61 @@
                         </div>
                     {% endif %}
                 </div>
+            </section>
+            {% empty %}
+            <div class="no-prices">
+                <p>Прайс-лист пока не заполнен</p>
             </div>
             {% endfor %}
         </div>
+        <button type="button" class="categories-nav categories-nav--next" id="categoriesNext" aria-label="Следующая категория">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
     </div>
-    
-    <!-- МОБИЛЬНАЯ ВЕРСИЯ - горизонтальный скролл -->
-    <div class="price-mobile">
-        <!-- Индикаторы скролла -->
-        <div class="scroll-indicator">
-            <div class="scroll-indicator-left" id="scrollLeft">
-                <i class="fas fa-chevron-left"></i>
-            </div>
-            <div class="scroll-indicator-right" id="scrollRight">
-                <i class="fas fa-chevron-right"></i>
-            </div>
-        </div>
-        
-        <!-- Горизонтальный скролл контейнер -->
-        <div class="categories-mobile-scroll" id="mobileScroll">
-            <div class="categories-mobile">
-                {% for category in categories %}
-                <div class="mobile-column">
-                    <div class="mobile-header">
-                        <i class="fas {{ category.icon }}"></i>
-                        <h3>{{ category.name }}</h3>
-                    </div>
-                    <div class="mobile-items">
-                        {% if category.items %}
-                            {% for item in category.items %}
-                            <div class="mobile-row">
-                                <div class="mobile-part">
-                                    <span class="mobile-part-name">{{ item.part.name }}</span>
-                                    {% if item.description %}
-                                    <span class="mobile-part-desc">{{ item.description }}</span>
-                                    {% endif %}
-                                </div>
-                                <span class="mobile-price">{{ item.price_from|floatformat:0 }} ₽</span>
-                            </div>
-                            {% endfor %}
-                        {% else %}
-                            <div class="no-prices">
-                                <p>Позиции в разработке</p>
-                            </div>
-                        {% endif %}
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-    </div>
-</div>
 
+    <footer class="cx-footer">
+        <span>Кузовной мастер — услуги и цены</span>
+        <span>Точная стоимость — после бесплатного осмотра</span>
+    </footer>
+</div>
+{% endblock %}
+
+{% block extra_js %}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Мобильный скролл с индикаторами
-    const scrollContainer = document.getElementById('mobileScroll');
-    const leftIndicator = document.getElementById('scrollLeft');
-    const rightIndicator = document.getElementById('scrollRight');
-    
-    if (scrollContainer && leftIndicator && rightIndicator) {
-        function checkScroll() {
-            const scrollLeft = scrollContainer.scrollLeft;
-            const maxScroll = scrollContainer.scrollWidth - scrollContainer.clientWidth;
-            
-            // Показываем левый индикатор, если прокручено не в начало
-            if (scrollLeft > 10) {
-                leftIndicator.classList.add('visible');
-            } else {
-                leftIndicator.classList.remove('visible');
-            }
-            
-            // Показываем правый индикатор, если можно прокрутить дальше
-            if (scrollLeft < maxScroll - 10) {
-                rightIndicator.classList.add('visible');
-            } else {
-                rightIndicator.classList.remove('visible');
-            }
-        }
-        
-        // Проверяем при скролле
-        scrollContainer.addEventListener('scroll', checkScroll);
-        
-        // Проверяем при загрузке
-        setTimeout(checkScroll, 100);
-        
-        // Проверяем при изменении размера окна
-        window.addEventListener('resize', checkScroll);
-        
-        // Клик по левому индикатору
-        leftIndicator.addEventListener('click', function() {
-            scrollContainer.scrollBy({
-                left: -300,
-                behavior: 'smooth'
-            });
-        });
-        
-        // Клик по правому индикатору
-        rightIndicator.addEventListener('click', function() {
-            scrollContainer.scrollBy({
-                left: 300,
-                behavior: 'smooth'
-            });
-        });
+    const scrollContainer = document.getElementById('priceCategories');
+    const prevButton = document.getElementById('categoriesPrev');
+    const nextButton = document.getElementById('categoriesNext');
+
+    if (!scrollContainer || !prevButton || !nextButton) return;
+
+    function step() {
+        const card = scrollContainer.querySelector('.category-column');
+        if (!card) return scrollContainer.clientWidth * 0.8;
+        const styles = window.getComputedStyle(scrollContainer);
+        const gap = parseFloat(styles.columnGap || styles.gap || '0') || 0;
+        return card.getBoundingClientRect().width + gap;
     }
+
+    function updateButtons() {
+        const maxScroll = scrollContainer.scrollWidth - scrollContainer.clientWidth;
+        prevButton.disabled = scrollContainer.scrollLeft <= 4;
+        nextButton.disabled = scrollContainer.scrollLeft >= maxScroll - 4;
+    }
+
+    prevButton.addEventListener('click', function() {
+        scrollContainer.scrollBy({ left: -step(), behavior: 'smooth' });
+    });
+
+    nextButton.addEventListener('click', function() {
+        scrollContainer.scrollBy({ left: step(), behavior: 'smooth' });
+    });
+
+    scrollContainer.addEventListener('scroll', updateButtons, { passive: true });
+    window.addEventListener('resize', updateButtons);
+    updateButtons();
 });
 </script>
 {% endblock %}
