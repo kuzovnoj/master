@@ -24,6 +24,9 @@ ALLOWED_HOSTS = env("DJANGO_ALLOWED_HOSTS").split(" ")
 
 CSRF_TRUSTED_ORIGINS = [env("CSRF_TRUSTED_ORIGINS"),] #needed for Https
 
+# nginx завершает SSL и передаёт X-Forwarded-Proto: https
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
 # Application definition
 
 INSTALLED_APPS = [
