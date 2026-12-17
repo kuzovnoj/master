@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page.meta_title }}{% endblock %}
+{% block og_title %}{{ page.meta_title }}{% endblock %}
+{% block body_class %}client-page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'kuzov/css/client-theme.css' %}">
+<link rel="stylesheet" href="{% static 'works/css/service_page.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="service-page">
+    <header class="cx-hero">
+        <p class="cx-eyebrow">{{ page.eyebrow }} / Улан-Удэ</p>
+        <div class="cx-hero__main">
+            <h1 class="cx-hero__title">{{ page.h1 }}</h1>
+            <div class="sp-hero-side">
+                <p class="cx-hero__lead">{{ page.lead }}</p>
+                <div class="sp-hero-actions">
+                    <a class="cx-btn cx-btn--primary" href="tel:+79937371595">
+                        Записаться на осмотр
+                    </a>
+                    <a class="cx-btn cx-btn--ghost" href="{% url 'works:price_list' %}">
+                        Прайс-лист
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="cx-hero__stats">
+            <div class="cx-stat">
+                <span class="cx-stat__value">9–20</span>
+                <span class="cx-stat__label">ежедневно</span>
+            </div>
+            <div class="cx-stat">
+                <span class="cx-stat__value">0 ₽</span>
+                <span class="cx-stat__label">осмотр и расчёт</span>
+            </div>
+            <div class="cx-stat">
+                <span class="cx-stat__value">100%</span>
+                <span class="cx-stat__label">гарантия на работы</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="cx-page sp-intro">
+        <div class="cx-section-head">
+            <span class="cx-section-head__index">01</span>
+            <div>
+                <h2 class="cx-section-head__title">{{ page.h1 }}: что важно знать</h2>
+            </div>
+        </div>
+        <div class="sp-prose">
+            {% for paragraph in page.intro %}
+            <p>{{ paragraph }}</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="cx-page cx-section sp-block">
+        <div class="cx-section-head">
+            <span class="cx-section-head__index">02</span>
+            <div>
+                <h2 class="cx-section-head__title">{{ page.benefits_title }}</h2>
+                <p class="cx-section-head__note">
+                    Работаем с отечественными и иностранными автомобилями. Адрес мастерской:
+                    Улан-Удэ, ул. Жердева, 10в, к1.
+                </p>
+            </div>
+        </div>
+        <div class="sp-benefits">
+            {% for item in page.benefits %}
+            <article class="cx-card sp-benefit">
+                <span class="sp-benefit__index" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.text }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="cx-page cx-section sp-block">
+        <div class="cx-section-head">
+            <span class="cx-section-head__index">03</span>
+            <div>
+                <h2 class="cx-section-head__title">Как проходит работа</h2>
+                <p class="cx-section-head__note">
+                    Стоимость и сроки согласуем до начала ремонта — после бесплатного осмотра.
+                </p>
+            </div>
+        </div>
+        <ol class="sp-steps">
+            {% for step in page.process %}
+            <li class="sp-step">
+                <span class="sp-step__num" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+                <div>
+                    <h3>{{ step.title }}</h3>
+                    <p>{{ step.text }}</p>
+                </div>
+            </li>
+            {% endfor %}
+        </ol>
+    </section>
+
+    <section class="cx-page cx-section sp-block">
+        <div class="cx-section-head">
+            <span class="cx-section-head__index">04</span>
+            <div>
+                <h2 class="cx-section-head__title">Частые вопросы</h2>
+            </div>
+        </div>
+        <div class="sp-faq">
+            {% for item in page.faq %}
+            <details class="cx-card sp-faq__item">
+                <summary>{{ item.q }}</summary>
+                <p>{{ item.a }}</p>
+            </details>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="cx-page cx-section sp-block">
+        <div class="cx-section-head">
+            <span class="cx-section-head__index">05</span>
+            <div>
+                <h2 class="cx-section-head__title">Другие услуги</h2>
+            </div>
+        </div>
+        <div class="sp-related">
+            {% for related in related_pages %}
+            <a class="cx-card sp-related__item" href="{% url 'works:service_detail' related.slug %}">
+                <span>{{ related.nav_title }}</span>
+                <span aria-hidden="true">→</span>
+            </a>
+            {% endfor %}
+            <a class="cx-card sp-related__item" href="{% url 'gallery:gallery' %}">
+                <span>Примеры работ до и после</span>
+                <span aria-hidden="true">→</span>
+            </a>
+        </div>
+        <div class="cx-card sp-cta">
+            <div>
+                <h3>Рассчитайте стоимость кузовного ремонта</h3>
+                <p>
+                    Выберите деталь на схеме автомобиля в онлайн-калькуляторе или позвоните
+                    мастеру, чтобы записаться на бесплатный осмотр в Улан-Удэ.
+                </p>
+            </div>
+            <div class="sp-cta__actions">
+                <a class="cx-btn cx-btn--primary" href="{% url 'home' %}">Открыть калькулятор</a>
+                <a class="cx-btn cx-btn--ghost" href="tel:+79937371595">8 (993) 737-15-95</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="cx-footer">
+        <span>Кузовной мастер — {{ page.nav_title|lower }} в Улан-Удэ</span>
+        <span>Жердева, 10в, к1 | 8 (993) 737-15-95</span>
+    </footer>
+</div>
+
+<script type="application/ld+json">{{ schema_json|safe }}</script>
+{% endblock %}

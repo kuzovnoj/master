@@ -8,6 +8,7 @@
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'kuzov/css/client-theme.css' %}">
 <link rel="stylesheet" href="{% static 'works/css/price_list.css' %}">
+<link rel="stylesheet" href="{% static 'works/css/service_page.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -31,6 +32,15 @@
             </div>
         </div>
     </header>
+
+    <nav class="cx-page sp-related sp-services-nav" aria-label="Виды кузовных работ">
+        {% for service in service_pages %}
+        <a class="cx-card sp-related__item" href="{% url 'works:service_detail' service.slug %}">
+            <span>{{ service.nav_title }}</span>
+            <span aria-hidden="true">→</span>
+        </a>
+        {% endfor %}
+    </nav>
 
     <div class="categories-nav-wrap cx-page">
         <button type="button" class="categories-nav categories-nav--prev" id="categoriesPrev" aria-label="Предыдущая категория">
