@@ -149,6 +149,8 @@
                     <img src="{{ projection.image.url }}"
                          alt="Схема кузова {{ car_model.name }} — {{ projection.name }}: выберите деталь для расчёта кузовного ремонта в Улан-Удэ"
                          class="car-image"
+                         width="{{ projection.image.width }}"
+                         height="{{ projection.image.height }}"
                          id="projection-{{ projection.id }}-image">
                     <canvas class="overlay-canvas"
                             id="projection-{{ projection.id }}-canvas"

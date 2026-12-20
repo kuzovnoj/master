@@ -1,4 +1,49 @@
 document.addEventListener('DOMContentLoaded', function() {
+    const SCROLL_KEY = 'calculatorScrollY';
+
+    function saveCalculatorScroll() {
+        try {
+            sessionStorage.setItem(SCROLL_KEY, String(window.scrollY));
+        } catch (e) {}
+    }
+
+    function restoreCalculatorScroll() {
+        let saved;
+        try {
+            saved = sessionStorage.getItem(SCROLL_KEY);
+        } catch (e) {
+            return;
+        }
+        if (saved === null) return;
+        try {
+            sessionStorage.removeItem(SCROLL_KEY);
+        } catch (e) {}
+        const y = parseInt(saved, 10);
+        if (!isFinite(y) || y <= 0) return;
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, y);
+        requestAnimationFrame(function() {
+            window.scrollTo(0, y);
+        });
+    }
+
+    restoreCalculatorScroll();
+
+    document.addEventListener('submit', function(event) {
+        const form = event.target;
+        if (form && form.action && form.action.includes('/calculator/part/')) {
+            saveCalculatorScroll();
+        }
+    }, true);
+
+    document.addEventListener('change', function(event) {
+        if (event.target && event.target.classList && event.target.classList.contains('service-select')) {
+            saveCalculatorScroll();
+        }
+    }, true);
+
     // Получаем все канвасы
     const canvases = document.querySelectorAll('.overlay-canvas');
     
