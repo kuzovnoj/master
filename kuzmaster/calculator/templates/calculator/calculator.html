@@ -11,6 +11,45 @@
 <link rel="stylesheet" href="{% static 'calculator/css/style.css' %}">
 {% endblock %}
 
+{% block extra_head %}
+<script>
+    (function() {
+        var y = null;
+        try {
+            y = sessionStorage.getItem('calculatorScrollY');
+        } catch (e) {}
+        if (y === null) return;
+        try {
+            sessionStorage.removeItem('calculatorScrollY');
+        } catch (e) {}
+        y = parseInt(y, 10);
+        if (!isFinite(y) || y <= 0) return;
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        function applyScroll() {
+            window.scrollTo(0, y);
+        }
+        function scheduleRestore() {
+            applyScroll();
+            requestAnimationFrame(applyScroll);
+            setTimeout(applyScroll, 50);
+            setTimeout(applyScroll, 250);
+            setTimeout(applyScroll, 600);
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', scheduleRestore);
+        } else {
+            scheduleRestore();
+        }
+        window.addEventListener('load', function() {
+            setTimeout(applyScroll, 0);
+            setTimeout(applyScroll, 200);
+        });
+    })();
+</script>
+{% endblock %}
+
 {% block content %}
 <div class="calculator-wrapper">
     <section class="cx-hero company-header">
@@ -366,5 +405,5 @@ function toggleMap() {
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'calculator/js/calculator.js' %}"></script>
+<script src="{% static 'calculator/js/calculator.js' %}?v=3"></script>
 {% endblock %}

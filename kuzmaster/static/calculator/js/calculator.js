@@ -7,30 +7,6 @@ document.addEventListener('DOMContentLoaded', function() {
         } catch (e) {}
     }
 
-    function restoreCalculatorScroll() {
-        let saved;
-        try {
-            saved = sessionStorage.getItem(SCROLL_KEY);
-        } catch (e) {
-            return;
-        }
-        if (saved === null) return;
-        try {
-            sessionStorage.removeItem(SCROLL_KEY);
-        } catch (e) {}
-        const y = parseInt(saved, 10);
-        if (!isFinite(y) || y <= 0) return;
-        if ('scrollRestoration' in history) {
-            history.scrollRestoration = 'manual';
-        }
-        window.scrollTo(0, y);
-        requestAnimationFrame(function() {
-            window.scrollTo(0, y);
-        });
-    }
-
-    restoreCalculatorScroll();
-
     document.addEventListener('submit', function(event) {
         const form = event.target;
         if (form && form.action && form.action.includes('/calculator/part/')) {
