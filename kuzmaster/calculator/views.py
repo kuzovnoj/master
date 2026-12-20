@@ -8,6 +8,7 @@ from django.utils.http import urlencode
 from django.views.decorators.http import require_POST
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.contrib.sessions.models import Session
+from django.template.loader import render_to_string
 import json
 from kuzov.utils import DataMixin
 from .models import CarModel, Projection, Service, BodyPart, CalculationSession, SelectedPart, PartService
@@ -15,6 +16,38 @@ from .forms import AppointmentForm, CallbackForm
 from .telegram_bot import send_telegram_message, format_appointment_message, format_callback_message
 
 logger = logging.getLogger(__name__)
+
+
+def _is_ajax(request):
+    return request.headers.get('X-Requested-With') == 'XMLHttpRequest'
+
+
+def _selection_json(request, calculation_session, message=''):
+    selected_parts = list(
+        calculation_session.selected_parts.select_related('part', 'service').all()
+    )
+    services = Service.objects.filter(is_active=True)
+    total_price = calculation_session.get_total_price()
+    html = render_to_string(
+        'calculator/_selected_parts.html',
+        {
+            'selected_parts': selected_parts,
+            'services': services,
+            'total_price': total_price,
+        },
+        request=request,
+    )
+    return JsonResponse({
+        'success': True,
+        'message': message,
+        'html': html,
+        'total_price': str(total_price),
+        'has_selected': bool(selected_parts),
+    })
+
+
+def _ajax_error(message, status=400):
+    return JsonResponse({'success': False, 'message': message}, status=status)
 
 @ensure_csrf_cookie
 def calculator_view(request, car_model_slug):
@@ -97,20 +130,22 @@ def add_part_view(request):
     """Добавление детали в расчет"""
     part_id = request.POST.get('part_id')
     service_id = request.POST.get('service_id')
-    
+
     if not part_id or not service_id:
+        if _is_ajax(request):
+            return _ajax_error('Не выбрана деталь или услуга')
         messages.error(request, 'Не выбрана деталь или услуга')
         return redirect(request.META.get('HTTP_REFERER', '/'))
-    
+
     # Получаем сессию
     if not request.session.session_key:
         request.session.save()
-    
+
     session_key = request.session.session_key
-    
+
     try:
         part = BodyPart.objects.get(id=part_id, is_active=True)
-        
+
         # Получаем цену из PartService, а не из базовой услуги
         try:
             part_service = PartService.objects.get(
@@ -121,15 +156,17 @@ def add_part_view(request):
             price = part_service.price
             service = part_service.service
         except PartService.DoesNotExist:
-            messages.error(request, f'Услуга не доступна для этой детали')
+            if _is_ajax(request):
+                return _ajax_error('Услуга не доступна для этой детали')
+            messages.error(request, 'Услуга не доступна для этой детали')
             return redirect('home')
-        
+
         # Получаем сессию расчета
         calculation_session, created = CalculationSession.objects.get_or_create(
             session_key=session_key,
             car_model=part.projection.car_model
         )
-        
+
         # Создаем или обновляем выбранную деталь
         selected_part, created = SelectedPart.objects.update_or_create(
             session=calculation_session,
@@ -139,20 +176,29 @@ def add_part_view(request):
                 'price': price  # Используем цену из PartService
             }
         )
-        
+
         if created:
-            messages.success(request, f'Деталь "{part.name}" добавлена в расчет')
+            message = f'Деталь "{part.name}" добавлена в расчет'
         else:
-            messages.success(request, f'Услуга для детали "{part.name}" обновлена')
-            
+            message = f'Услуга для детали "{part.name}" обновлена'
+
+        if _is_ajax(request):
+            return _selection_json(request, calculation_session, message)
+
+        messages.success(request, message)
         return redirect('home')
-            
+
     except BodyPart.DoesNotExist:
+        if _is_ajax(request):
+            return _ajax_error('Деталь не найдена', status=404)
         messages.error(request, 'Деталь не найдена')
     except Exception as e:
+        if _is_ajax(request):
+            return _ajax_error(f'Ошибка: {str(e)}', status=500)
         messages.error(request, f'Ошибка: {str(e)}')
-    
+
     return redirect(request.META.get('HTTP_REFERER', '/'))
+
 
 @require_POST
 def remove_part_view(request, selected_part_id):
@@ -160,44 +206,62 @@ def remove_part_view(request, selected_part_id):
     try:
         selected_part = SelectedPart.objects.get(id=selected_part_id)
         part_name = selected_part.part.name
-        
+        calculation_session = selected_part.session
+
         # Проверяем, принадлежит ли деталь текущей сессии
-        if request.session.session_key and selected_part.session.session_key == request.session.session_key:
+        if request.session.session_key and calculation_session.session_key == request.session.session_key:
             selected_part.delete()
-            messages.success(request, f'Деталь "{part_name}" удалена из расчета')
+            message = f'Деталь "{part_name}" удалена из расчета'
+            if _is_ajax(request):
+                return _selection_json(request, calculation_session, message)
+            messages.success(request, message)
         else:
+            if _is_ajax(request):
+                return _ajax_error('Нет прав для удаления этой детали', status=403)
             messages.error(request, 'Нет прав для удаления этой детали')
-            
+
     except SelectedPart.DoesNotExist:
+        if _is_ajax(request):
+            return _ajax_error('Деталь не найдена', status=404)
         messages.error(request, 'Деталь не найдена')
-    
+
     return redirect('home')
+
 
 @require_POST
 def update_service_view(request, selected_part_id):
     """Обновление услуги для выбранной детали"""
     service_id = request.POST.get('service_id')
-    
+
     if not service_id:
+        if _is_ajax(request):
+            return _ajax_error('Не выбрана услуга')
         messages.error(request, 'Не выбрана услуга')
         return redirect(request.META.get('HTTP_REFERER', 'home'))
-    
+
     try:
         selected_part = SelectedPart.objects.get(id=selected_part_id)
         service = Service.objects.get(id=service_id, is_active=True)
-        
+
         # Проверяем, принадлежит ли деталь текущей сессии
         if request.session.session_key and selected_part.session.session_key == request.session.session_key:
             selected_part.service = service
             selected_part.price = service.price
             selected_part.save()
-            messages.success(request, f'Услуга для детали "{selected_part.part.name}" обновлена')
+            message = f'Услуга для детали "{selected_part.part.name}" обновлена'
+            if _is_ajax(request):
+                return _selection_json(request, selected_part.session, message)
+            messages.success(request, message)
         else:
+            if _is_ajax(request):
+                return _ajax_error('Нет прав для изменения этой детали', status=403)
             messages.error(request, 'Нет прав для изменения этой детали')
-            
+
     except (SelectedPart.DoesNotExist, Service.DoesNotExist):
+        if _is_ajax(request):
+            return _ajax_error('Ошибка при обновлении услуги', status=404)
         messages.error(request, 'Ошибка при обновлении услуги')
-    
+
     return redirect('home')
 
 @csrf_exempt

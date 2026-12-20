@@ -1,25 +1,4 @@
 document.addEventListener('DOMContentLoaded', function() {
-    const SCROLL_KEY = 'calculatorScrollY';
-
-    function saveCalculatorScroll() {
-        try {
-            sessionStorage.setItem(SCROLL_KEY, String(window.scrollY));
-        } catch (e) {}
-    }
-
-    document.addEventListener('submit', function(event) {
-        const form = event.target;
-        if (form && form.action && form.action.includes('/calculator/part/')) {
-            saveCalculatorScroll();
-        }
-    }, true);
-
-    document.addEventListener('change', function(event) {
-        if (event.target && event.target.classList && event.target.classList.contains('service-select')) {
-            saveCalculatorScroll();
-        }
-    }, true);
-
     // Получаем все канвасы
     const canvases = document.querySelectorAll('.overlay-canvas');
     
@@ -135,6 +114,69 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
     }
+
+    function updateCalculatorActions(hasSelected) {
+        const actions = document.getElementById('calculatorActions');
+        if (actions) {
+            actions.style.display = hasSelected ? '' : 'none';
+        }
+    }
+
+    function applySelectionResponse(data) {
+        if (!data || !data.success) {
+            throw new Error((data && data.message) || 'Ошибка');
+        }
+        const section = document.querySelector('.selected-parts-section');
+        if (section && typeof data.html === 'string') {
+            section.innerHTML = data.html;
+        }
+        updateCalculatorActions(Boolean(data.has_selected));
+        redrawAllCanvases();
+    }
+
+    async function postCalculatorAction(url, formData) {
+        const headers = {'X-Requested-With': 'XMLHttpRequest'};
+        const token = typeof getCookie === 'function' ? getCookie('csrftoken') : null;
+        if (token) {
+            headers['X-CSRFToken'] = token;
+        }
+        const response = await fetch(url, {
+            method: 'POST',
+            body: formData,
+            headers: headers,
+            credentials: 'same-origin'
+        });
+        let data;
+        try {
+            data = await response.json();
+        } catch (e) {
+            throw new Error('Ошибка сервера');
+        }
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || 'Ошибка');
+        }
+        applySelectionResponse(data);
+        return data;
+    }
+
+    window.postCalculatorAction = postCalculatorAction;
+
+    document.addEventListener('change', function(event) {
+        const select = event.target && event.target.closest ? event.target.closest('.service-select') : null;
+        if (!select || !select.form) return;
+        postCalculatorAction(select.form.action, new FormData(select.form)).catch(function(error) {
+            alert('Ошибка: ' + error.message);
+        });
+    });
+
+    document.addEventListener('submit', function(event) {
+        const form = event.target;
+        if (!form || !form.classList || !form.classList.contains('remove-form')) return;
+        event.preventDefault();
+        postCalculatorAction(form.action, new FormData(form)).catch(function(error) {
+            alert('Ошибка: ' + error.message);
+        });
+    });
 
     function handleMouseMove(e) {
         const canvas = e.currentTarget;
@@ -615,30 +657,16 @@ window.showServiceModal = function(part) {
     // Добавляем обработчик отправки формы
     document.getElementById(`service-form-${part.id}`).addEventListener('submit', async function(e) {
         e.preventDefault();
-        const formData = new FormData(this);
-        
+        const form = this;
+        const formData = new FormData(form);
+
         try {
-            const response = await fetch('/calculator/part/add/', {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'X-CSRFToken': csrftoken
-                }
-            });
-            
-            if (response.redirected) {
-                window.location.href = response.url;
-            } else {
-                const data = await response.json();
-                if (data.success) {
-                    location.reload();
-                } else {
-                    alert('Ошибка: ' + JSON.stringify(data.errors));
-                }
-            }
+            await window.postCalculatorAction('/calculator/part/add/', formData);
+            const modal = form.closest('.modal');
+            if (modal) modal.remove();
         } catch (error) {
             console.error('Ошибка:', error);
-            alert('Произошла ошибка при отправке');
+            alert('Произошла ошибка: ' + error.message);
         }
     });
 };

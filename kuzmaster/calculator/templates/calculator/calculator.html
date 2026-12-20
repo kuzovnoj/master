@@ -11,44 +11,7 @@
 <link rel="stylesheet" href="{% static 'calculator/css/style.css' %}">
 {% endblock %}
 
-{% block extra_head %}
-<script>
-    (function() {
-        var y = null;
-        try {
-            y = sessionStorage.getItem('calculatorScrollY');
-        } catch (e) {}
-        if (y === null) return;
-        try {
-            sessionStorage.removeItem('calculatorScrollY');
-        } catch (e) {}
-        y = parseInt(y, 10);
-        if (!isFinite(y) || y <= 0) return;
-        if ('scrollRestoration' in history) {
-            history.scrollRestoration = 'manual';
-        }
-        function applyScroll() {
-            window.scrollTo(0, y);
-        }
-        function scheduleRestore() {
-            applyScroll();
-            requestAnimationFrame(applyScroll);
-            setTimeout(applyScroll, 50);
-            setTimeout(applyScroll, 250);
-            setTimeout(applyScroll, 600);
-        }
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', scheduleRestore);
-        } else {
-            scheduleRestore();
-        }
-        window.addEventListener('load', function() {
-            setTimeout(applyScroll, 0);
-            setTimeout(applyScroll, 200);
-        });
-    })();
-</script>
-{% endblock %}
+
 
 {% block content %}
 <div class="calculator-wrapper">
@@ -212,61 +175,10 @@
         </div>
 
         <div class="selected-parts-section">
-            <h2>Выбранные детали</h2>
-
-            {% if selected_parts %}
-            <div class="selected-parts-scroll">
-                <table class="selected-parts-table">
-                    <thead>
-                        <tr>
-                            <th>Деталь</th>
-                            <th>Услуга</th>
-                            <th>Стоимость</th>
-                            <th>Действия</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for item in selected_parts %}
-                        <tr>
-                            <td>{{ item.part.name }}</td>
-                            <td>
-                                <form method="post" action="{% url 'calculator:update_service' item.id %}" class="service-form">
-                                    {% csrf_token %}
-                                    <select name="service_id" onchange="this.form.submit()" class="service-select">
-                                        {% for service in services %}
-                                        <option value="{{ service.id }}" {% if service.id == item.service.id %}selected{% endif %}>
-                                            {{ service.name }}
-                                        </option>
-                                        {% endfor %}
-                                    </select>
-                                </form>
-                            </td>
-                            <td class="price">{{ item.price }} ₽</td>
-                            <td>
-                                <form method="post" action="{% url 'calculator:remove_part' item.id %}" class="remove-form">
-                                    {% csrf_token %}
-                                    <button type="submit" class="remove-btn" onclick="return confirm('Удалить деталь из расчета?')" aria-label="Удалить деталь">✕</button>
-                                </form>
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                    <tfoot>
-                        <tr>
-                            <td colspan="2"><strong>Итого:</strong></td>
-                            <td colspan="2"><strong class="total-price">{{ total_price }} ₽</strong></td>
-                        </tr>
-                    </tfoot>
-                </table>
-            </div>
-            {% else %}
-            <p class="no-parts">Нажмите на деталь на изображении, чтобы добавить её в расчет</p>
-            {% endif %}
-            <p class="calculator-note">*Точную стоимость можно узнать у мастера при прохождении визуального осмотра. Цена может немного меняться в большую или меньшую сторону.</p>
+            {% include 'calculator/_selected_parts.html' %}
         </div>
 
-        {% if selected_parts %}
-        <div class="actions">
+        <div class="actions" id="calculatorActions"{% if not selected_parts %} style="display: none;"{% endif %}>
             <button onclick="window.print()" class="btn btn-secondary">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9V4h10v5M7 18H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
                 Распечатать
@@ -276,7 +188,6 @@
                 Новый расчет
             </button>
         </div>
-        {% endif %}
     </section>
 
     <!-- Преимущества и гарантии -->
@@ -405,5 +316,5 @@ function toggleMap() {
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'calculator/js/calculator.js' %}?v=3"></script>
+<script src="{% static 'calculator/js/calculator.js' %}?v=5"></script>
 {% endblock %}

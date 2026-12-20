@@ -1,0 +1,51 @@
+<h2>Выбранные детали</h2>
+
+{% if selected_parts %}
+<div class="selected-parts-scroll">
+    <table class="selected-parts-table">
+        <thead>
+            <tr>
+                <th>Деталь</th>
+                <th>Услуга</th>
+                <th>Стоимость</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in selected_parts %}
+            <tr>
+                <td>{{ item.part.name }}</td>
+                <td>
+                    <form method="post" action="{% url 'calculator:update_service' item.id %}" class="service-form">
+                        {% csrf_token %}
+                        <select name="service_id" class="service-select">
+                            {% for service in services %}
+                            <option value="{{ service.id }}" {% if service.id == item.service.id %}selected{% endif %}>
+                                {{ service.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </form>
+                </td>
+                <td class="price">{{ item.price }} ₽</td>
+                <td>
+                    <form method="post" action="{% url 'calculator:remove_part' item.id %}" class="remove-form">
+                        {% csrf_token %}
+                        <button type="submit" class="remove-btn" onclick="return confirm('Удалить деталь из расчета?')" aria-label="Удалить деталь">✕</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="2"><strong>Итого:</strong></td>
+                <td colspan="2"><strong class="total-price">{{ total_price }} ₽</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+{% else %}
+<p class="no-parts">Нажмите на деталь на изображении, чтобы добавить её в расчет</p>
+{% endif %}
+<p class="calculator-note">*Точную стоимость можно узнать у мастера при прохождении визуального осмотра. Цена может немного меняться в большую или меньшую сторону.</p>
